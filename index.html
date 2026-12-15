@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>Trảm Quỷ · The Hashira Project</title><meta name="claude:search" content="Game hỏi đáp kiểu đối kháng: kiếm sĩ chém quỷ bằng cách trả lời đúng câu hỏi kỹ thuật tập luyện. Có 11 cấp quỷ với Hạ Huyền, Thượng Huyền, Quỷ Vương, bảng xếp hạng và chế độ đấu 1-1 giữa hai người chơi. Đồ họa 2D vẽ bằng code, khung câu hỏi 4 đáp án ở dưới màn hình.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,800;0,900;1,800;1,900&display=swap">
 <style>
@@ -332,14 +332,94 @@ header{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,e
 .bsx .bops .op{min-height:34px;padding:4px 7px;font-size:12.5px;line-height:1.2}
 .bsx .bq>.bqh{font-size:10.5px}
 }
+/* v63: bố cục riêng cho điện thoại cầm ngang — mỗi màn gói trong một khung hình, chạm bằng ngón cái, vuốt ngang thay vì cuộn dọc */
+@media (orientation:landscape) and (max-height:520px){
+html,body{overscroll-behavior:none}
+#app>header [data-a="fs"]{display:inline-flex!important}
+.go{padding:9px 18px;font-size:15px;box-shadow:0 4px 14px rgba(241,91,92,.3);min-height:40px}
+.mcb{margin-top:0;gap:8px}
+.lve{padding:8px 14px 10px;gap:8px}.lve h1{font-size:19px}.lve>small{font-size:10px;letter-spacing:2px}
+/* đăng nhập: thương hiệu bên trái, ô nhập bên phải */
+.title{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,.6fr) minmax(0,.6fr);grid-auto-rows:min-content;align-content:center;column-gap:14px;row-gap:8px;padding:8px 18px;justify-items:stretch}
+.title .tk{grid-column:1;grid-row:1;font-size:58px}
+.title h1{grid-column:1;grid-row:2;font-size:28px;letter-spacing:4px}
+.title .sub{grid-column:1;grid-row:3;font-size:12.5px;line-height:1.35}
+.title .tnote{grid-column:2/4;grid-row:1;margin:0!important;font-size:12.5px;align-self:end}
+.title .login{grid-column:2/4;grid-row:1/3;width:100%;align-self:center}
+.title .lr input{padding:10px 12px;font-size:16px}
+.title>.go.alt{grid-row:3;align-self:start;padding:8px 10px;font-size:14px}
+.title #red{grid-column:1/4}
+/* sảnh sau khi đăng nhập: thẻ kiếm sĩ bên trái, việc cần làm bên phải */
+.title:has(#mycard .mc){grid-template-columns:minmax(0,1fr) minmax(0,.55fr) minmax(0,.55fr);align-content:center;row-gap:8px}
+.title:has(#mycard .mc)>.tk,.title:has(#mycard .mc)>h1,.title:has(#mycard .mc)>.sub,.title:has(#mycard .mc)>.login,.title:has(#mycard .mc)>.tnote{display:none}
+.title #mycard{display:contents}
+.title .mc{grid-column:1;grid-row:1/4;max-width:none;padding:10px;gap:12px;align-self:stretch;animation:none}
+.title .mc img{width:96px}
+.title .mc h2{font-size:22px;margin:2px 0}.title .mc p{margin:2px 0;font-size:13px}.title .mc small{font-size:11.5px}
+.title .mc .mates,.title .mc details.fl{display:none}
+.title .mc .mcb{margin-top:8px}.title .mc .mcb .go{padding:8px 14px;font-size:14px}
+.title #tcme{grid-column:2/4;grid-row:1;display:grid;gap:6px}
+.title:has(#mycard .mc)>.go.alt{grid-row:2}
+.nag{margin:0;padding:7px 10px;animation:none}.nag small{font-size:10px}.nag b{font-size:14px}.nag span{font-size:11px;line-height:1.25}.nag .go{padding:7px 12px;font-size:13.5px;min-height:36px}
+.tcb{margin:0;padding:7px 10px;gap:4px}.tcb>small{font-size:11px;line-height:1.25;text-transform:none;letter-spacing:0}.tcb details{font-size:11.5px}
+.tcb details[open]{position:fixed;inset:34px 10px 8px;z-index:60;background:#1b0d10;border:1px solid #ff3a4a;border-radius:12px;padding:10px 12px;overflow:auto;font-size:13px}
+/* bản đồ: dải thẻ quỷ vuốt ngang */
+.lve:has(.dj){display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:auto auto minmax(0,1fr);align-items:center;text-align:left;height:100%;min-height:0;column-gap:8px}
+.lve:has(.dj)>small,.lve:has(.dj)>p.muted{display:none}
+.lve:has(.dj)>h1{grid-column:1;grid-row:1}
+.lve:has(.dj)>.mcb{grid-row:1}.lve:has(.dj)>.mcb .go{padding:7px 12px;font-size:13.5px;min-height:36px;white-space:nowrap}
+.lve:has(.dj)>#tcme{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1.25fr 1fr;gap:8px;align-items:stretch}
+.lve:has(.dj)>#tcme:empty{display:none}
+.lve:has(.dj)>.dj{grid-column:1/-1;grid-row:3;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;width:100%;height:100%;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:4px;align-items:stretch}
+.lve:has(.dj) .djc{flex:0 0 172px;scroll-snap-align:start;padding:9px 10px;gap:3px;overflow:hidden}
+.lve:has(.dj) .djc b{font-size:16px}.lve:has(.dj) .djc em{font-size:11.5px}.lve:has(.dj) .djc span{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+/* bảng xếp hạng */
+.adt.lvt2{flex-wrap:nowrap;overflow-x:auto;max-width:100%;justify-content:flex-start;padding-bottom:2px}.adt.lvt2 .ib{flex:none}
+.lb2{gap:12px}.lve:has(#lbbox)>small{display:none}
+.lve:has(#lbbox){height:100%;min-height:0}.lve:has(#lbbox) #lbbox{flex:1;min-height:0;width:100%;display:flex}.lve:has(#lbbox) .lb2{flex:1;min-height:0;align-items:stretch;width:100%}
+.lb2>div{display:flex;flex-direction:column;min-height:0}.lb2 h3{font-size:12px;margin:0 0 4px}.lb2 .rk2{overflow-y:auto;min-height:0;flex:1;gap:5px;padding-right:2px}
+.rk2 li{padding:6px 10px;border-radius:10px;gap:0 8px}.rk2 .nm{font-size:14px}.rk2 .sb{font-size:11px}.rk2 .rs{font-size:14px}
+.rk2 li.mine{position:sticky;top:0;bottom:0;z-index:2;background:color-mix(in srgb,var(--tc) 30%,#12080a)}
+.lve:has(#lbbox)>#lbnote{font-size:11px;margin:0}.lve:has(#lbbox)>.mcb .go{padding:6px 12px;font-size:13px;min-height:34px}
+#app>header #hm #hinst{display:inline-flex!important}
+/* đấu PT */
+.pvp{padding:8px 14px;gap:8px}.pvp h1{font-size:20px}.pvp>p{font-size:12px;margin:0;max-width:none;line-height:1.3}
+.pvp .pvlv{flex-wrap:nowrap;overflow-x:auto;max-width:100%;justify-content:flex-start;padding-bottom:2px}.pvp .pvlv button{flex:none;padding:8px 12px;font-size:13.5px}
+/* trong trận: nút đáp án đủ cao cho ngón tay */
+.bsx .bq{max-height:62%}.bsx .bops .op{min-height:46px;padding:6px 9px;font-size:13.5px}
+.bsx .bq>h2,.bsx .bq.short>h2{font-size:15.5px}
+/* thanh trên: gom nút vào một menu */
+#app>header #hmenu{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:26px;font-size:16px;padding:0 12px;margin-left:8px}
+#app>header #hm{display:none;position:fixed;top:34px;right:max(8px,env(safe-area-inset-right));z-index:80;flex-direction:column;gap:8px;margin:0;padding:10px;background:#160b0d;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.7)}
+#app>header.open #hm{display:flex}
+#app>header #hm .ib{display:inline-flex!important;min-height:44px;min-width:170px;font-size:15px;padding:8px 16px;justify-content:center;align-items:center}
+#app>header #hm .ib[hidden]{display:none!important}
+/* giải đấu */
+.tour{padding:6px 14px 8px;gap:6px}.tour h1{font-size:18px}.tour>.tag,.tour .tag{display:none}.tour .tnote{margin:0;padding:6px 10px;font-size:12.5px}
+.tour .troom{display:flex!important;align-items:center;gap:16px;text-align:left!important;padding:8px 14px}.tour .troom .tcnt{font-size:54px}
+.tour .tchips{gap:5px}.tour .tchip{font-size:12px;padding:4px 9px}.tjoin input{font-size:20px;padding:8px 10px;width:150px}
+.bsx .bend{padding:6px 10px}.bsx .bend h1{font-size:20px;margin:0}.bsx .bend p{margin:2px 0;font-size:12.5px}.pvres{font-size:22px!important;margin:0!important}.troom{padding:8px 12px}.tcnt{font-size:56px}.tcode{font-size:34px}
+}
+#hm{display:contents}#hmenu{display:none}
+.pvnote{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:6;background:rgba(20,8,10,.9);border:1px solid #ffb86b;color:#ffd9a8;font:800 14px var(--f,Nunito);padding:6px 14px;border-radius:999px;white-space:nowrap}
+#hinst{display:none}
 
-html.shell,html.shell body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;position:fixed;inset:0}html.shell body>*:not(#tqframe){display:none!important}#tqframe{position:fixed;top:0;left:0;border:0;transform-origin:top left;background:#000}
+html.shell,html.shell body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;position:fixed;inset:0}html.shell body>*:not(#tqframe):not(#tqload){display:none!important}#tqload{position:fixed;inset:0;z-index:99998;background:#0b0607;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-family:Nunito,system-ui,sans-serif}#tqload b{font:900 64px/1 serif;color:#f15b5c;text-shadow:0 0 30px rgba(241,91,92,.6)}#tqload span{font-weight:800;letter-spacing:3px;font-size:13px;color:#d9c8c4}#tqload i{width:180px;height:5px;border-radius:5px;background:#2a1418;overflow:hidden;position:relative}#tqload i::after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:5px;background:#f15b5c;animation:tqld 1.1s ease-in-out infinite}@keyframes tqld{0%{left:-40%}100%{left:100%}}@media (pointer:coarse){*{-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}input,textarea{-webkit-user-select:text;user-select:text}}html.lowfx .bsx canvas{filter:none!important}#tqframe{position:fixed;top:0;left:0;border:0;transform-origin:top left;background:#000}
 </style></head>
-<body><script>/* điện thoại: mặc định chơi màn ngang. Trang ngoài chỉ là khung, game chạy trong iframe được xoay 90 độ khi máy đang cầm dọc (kể cả khi trình duyệt trong Zalo, Messenger không cho xoay) */
-(function () { try { var inner = /[?&]tqf=1/.test(location.search), phone = matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600; if (inner || !phone || window.top !== window.self) return;
-  window.__SHELL = true; document.documentElement.className += " shell"; var base = location.href.split("#")[0], f = document.createElement("iframe"); f.id = "tqframe"; f.setAttribute("allow", "autoplay; fullscreen; clipboard-write"); f.src = base + (base.indexOf("?") < 0 ? "?" : "&") + "tqf=1" + location.hash;
-  var lay = function () { var w = innerWidth, h = innerHeight, s = f.style; if (h > w) { s.width = h + "px"; s.height = w + "px"; s.transform = "rotate(90deg) translateY(-100%)"; } else { s.width = w + "px"; s.height = h + "px"; s.transform = "none"; } };
-  document.body.appendChild(f); lay(); addEventListener("resize", lay); addEventListener("orientationchange", function () { setTimeout(lay, 250); }); } catch (e) {} })();
+<body><div id="tqload"><b>斬</b><span>ĐANG TẢI TRẢM QUỶ</span><i></i></div><script>/* điện thoại: mặc định chơi màn ngang. Trang ngoài chỉ là khung, game chạy trong iframe được xoay 90 độ khi máy đang cầm dọc (kể cả khi trình duyệt trong Zalo, Messenger không cho xoay) */
+(function () { try { var inner0 = /[?&]tqf=1/.test(location.search); if (!inner0 && window.top === window.self && /^https?:/.test(location.protocol)) { /* cài ra màn hình chính như một ứng dụng */
+    var ic = function (n, pad) { var c = document.createElement("canvas"); c.width = c.height = n; var g = c.getContext("2d"), gr = g.createRadialGradient(n / 2, n * 0.45, n * 0.05, n / 2, n / 2, n * 0.75); gr.addColorStop(0, "#5a0f18"); gr.addColorStop(1, "#0b0607"); g.fillStyle = gr; g.fillRect(0, 0, n, n); g.fillStyle = "#f15b5c"; g.textAlign = "center"; g.textBaseline = "middle"; g.shadowColor = "#f15b5c"; g.shadowBlur = n * 0.08; g.font = "900 " + n * (pad ? 0.5 : 0.66) + "px serif"; g.fillText("\u65ac", n / 2, n * 0.53); return c.toDataURL("image/png"); };
+    var base = location.href.split("#")[0].split("?")[0], i192 = ic(192), i512 = ic(512), mf = { name: "Tr\u1ea3m Qu\u1ef7 \u00b7 The Hashira Project", short_name: "Tr\u1ea3m Qu\u1ef7", start_url: base, scope: base.replace(/[^/]*$/, ""), display: "fullscreen", orientation: "landscape", background_color: "#0b0607", theme_color: "#0b0607", icons: [{ src: i192, sizes: "192x192", type: "image/png" }, { src: i512, sizes: "512x512", type: "image/png" }, { src: ic(512, 1), sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+    var add = function (tag, at) { var e = document.createElement(tag); for (var k in at) e.setAttribute(k, at[k]); document.head.appendChild(e); };
+    add("link", { rel: "manifest", href: "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(mf)) }); add("link", { rel: "apple-touch-icon", href: i192 }); add("meta", { name: "apple-mobile-web-app-capable", content: "yes" }); add("meta", { name: "mobile-web-app-capable", content: "yes" }); add("meta", { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" }); add("meta", { name: "apple-mobile-web-app-title", content: "Tr\u1ea3m Qu\u1ef7" }); add("meta", { name: "theme-color", content: "#0b0607" });
+    addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__inst = e; }); } } catch (e) {}
+  try { var inner = /[?&]tqf=1/.test(location.search), phone = matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600; if (inner || !phone || window.top !== window.self) return;
+  window.__SHELL = true; document.documentElement.className += " shell"; var base = location.href.split("#")[0], f = document.createElement("iframe"); f.id = "tqframe"; f.setAttribute("allow", "autoplay; fullscreen; clipboard-write; screen-wake-lock"); f.src = base + (base.indexOf("?") < 0 ? "?" : "&") + "tqf=1" + location.hash;
+  var pr = document.createElement("div"); pr.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"; document.body.appendChild(pr);
+  var lay = function () { var c = getComputedStyle(pr), t = parseFloat(c.paddingTop) || 0, r = parseFloat(c.paddingRight) || 0, bo = parseFloat(c.paddingBottom) || 0, l = parseFloat(c.paddingLeft) || 0, W = innerWidth - l - r, H = innerHeight - t - bo, s = f.style; if (innerHeight > innerWidth) { s.width = H + "px"; s.height = W + "px"; s.transform = "translate(" + (l + W) + "px," + t + "px) rotate(90deg)"; } else { s.width = W + "px"; s.height = H + "px"; s.transform = "translate(" + l + "px," + t + "px)"; } };
+  addEventListener("message", function (e) { var d = e.data; if (!d || !d.tq || e.source !== f.contentWindow) return; if (d.tq === "ready") { var ld = document.getElementById("tqload"); if (ld) ld.remove(); return; } if (d.tq === "install") { try { if (window.__inst) { window.__inst.prompt(); window.__inst = null; } } catch (x) {} return; } if (d.tq === "fs") { try { var el = document.documentElement, on = document.fullscreenElement || document.webkitFullscreenElement, req = el.requestFullscreen || el.webkitRequestFullscreen, ex = document.exitFullscreen || document.webkitExitFullscreen; if (on) { if (!d.auto && ex) ex.call(document); return; } if (!req) return; Promise.resolve(req.call(el)).then(function () { try { screen.orientation.lock("landscape").catch(function () {}); } catch (x) {} setTimeout(lay, 300); }).catch(function () {}); } catch (x) {} } });
+  document.addEventListener("fullscreenchange", function () { setTimeout(lay, 200); });
+  document.body.appendChild(f); lay(); setTimeout(function () { var ld = document.getElementById("tqload"); if (ld) ld.remove(); }, 20000); addEventListener("resize", lay); addEventListener("orientationchange", function () { setTimeout(lay, 250); }); } catch (e) {} })();
 </script><div id="app"><header><span class="lg">斬</span><div><h1>Trảm Quỷ</h1><small>The Hashira Project</small></div><span id="lv"></span><button class="ib" data-a="quit" id="quit" type="button" hidden>Thoát</button><button class="ib" data-a="mus" type="button">Nhạc: bật</button><button class="ib" data-a="snd" type="button">Âm thanh: bật</button><button class="ib" data-a="fs" type="button">Toàn màn hình</button></header><main id="view"></main></div><canvas id="fxc" aria-hidden="true"></canvas>
 <script>if (window.__SHELL) throw "shell";
 window.QB_SHORT={"1": [["3 điểm bám: gót, gốc ngón cái và…?", "Gốc ngón út", "Mũi chân", "Mu bàn chân", "Ngón giữa", "Ba điểm bám tạo chân đế vững cho squat."], ["Mũi chân mở ra khoảng?", "15–30°", "0°", "45–60°", "90°", "Mở 15–30° giúp xương đùi không vướng ổ cối."], ["Goblet: đi xuống thì?", "Hít vào", "Thở ra", "Nín thở", "Nói chuyện", "Vừa đi xuống vừa hít vào."], ["Goblet: thở ra khi nào?", "Đứng thẳng", "Ở đáy", "Giữa rep", "Trước khi xuống", "Thở ra khi đã đứng thẳng ở điểm cao nhất."], ["Tempo 3010: hạ mấy giây?", "3 giây", "1 giây", "0 giây", "10 giây", "3 giây xuống, 0 dừng đáy, 1 giây lên, 0 dừng đỉnh."], ["Tempo 3010: lên mấy giây?", "1 giây", "3 giây", "0 giây", "10 giây", "3 giây xuống, 0 dừng đáy, 1 giây lên, 0 dừng đỉnh."], ["RIR 2 = còn làm được?", "2 rep", "0 rep", "5 rep", "20 rep", "RIR là số rep còn dư trong bình."], ["RIR 0–1, kỹ thuật xấu đi?", "Giảm tạ", "Tăng tạ", "Thêm rep", "Làm nhanh hơn", "Kỹ thuật xấu đi ở RIR 0–1 là lúc giảm tạ."], ["Khách: “còn 5 cái nữa”?", "Tăng tải", "Giảm tải", "Dừng set", "Giữ nguyên", "Còn dư 5 rep là tạ đang quá nhẹ."], ["Cue chuẩn tối đa mấy chữ?", "5 chữ", "10 chữ", "20 chữ", "Không giới hạn", "Tối đa 5 chữ, nói đúng lúc lỗi đang xảy ra."], ["Góc gây áp lực nhất cho khách?", "Chính diện", "Chéo 45°", "Bên hông", "Sau chéo", "Đứng chính diện tạo áp lực và khó quan sát góc."], ["PT đứng cách khách?", "1–1,2 m", "0,3 m", "3 m", "5 m", "Đủ gần để hỗ trợ, đủ xa để nhìn cả người."], ["Chạm khách tối đa mấy điểm?", "3 điểm", "1 điểm", "5 điểm", "10 điểm", "Tối đa 3 điểm chạm."], ["Tư thế tay bị cấm khi kèm?", "Khoanh tay", "Thả lỏng", "Chỉ hướng", "Đặt bên hông", "Khoanh tay trước ngực là tư thế bị cấm."], ["Nhìn gót khách cần hạ thấp?", "Khuỵu gối", "Cúi lưng", "Ngồi bệt", "Nằm xuống", "Khuỵu gối để hạ tầm nhìn mà vẫn giữ tư thế."], ["Gối đổ + xuống nhanh: sửa gì trước?", "Gối đổ", "Tốc độ", "Hơi thở", "Mũi chân", "Sửa lỗi nguy hiểm hơn trước: gối đổ vào."], ["Ở đáy, khuỷu tay ở đâu?", "Kẹp sát thân", "Dang rộng", "Chạm gối", "Giơ cao", "Khuỷu tay kẹp chặt gần thân."], ["Bắn mông khi đứng lên: tải dồn vào?", "Lưng", "Gối", "Vai", "Cổ tay", "Hông lên trước làm tải dồn lên lưng."], ["Lưng nên song song với?", "Cẳng chân", "Mặt sàn", "Đùi", "Tường", "Lưng song song cẳng chân thì trọng tâm nằm trên giữa bàn chân."], ["Nhịp mỗi rep hiệu quả khoảng?", "2–8 giây", "0,5 giây", "15–20 giây", "30 giây", "Khoảng 2–8 giây mỗi rep đều hiệu quả."], ["Yếu tố quan trọng nhất để tăng cơ?", "Biên độ", "Tốc độ", "Số bài tập", "Gương soi", "Biên độ chuyển động là yếu tố kỹ thuật quan trọng nhất."]], "2": [["Test cổ chân: chạm gì vào tường?", "Gối", "Mũi chân", "Hông", "Tay", "Đẩy gối chạm tường khi đứng, gót không nhấc."], ["Test cổ chân: gối theo ngón số?", "Ngón 2", "Ngón út", "Ngón cái", "Ngón 4", "Gối đi theo hướng ngón chân thứ 2."], ["Hai chân chênh từ bao nhiêu mới thật?", "1,5 cm", "0,2 cm", "5 cm", "10 cm", "Chênh từ 1,5 cm trở lên mới vượt sai số test."], ["Kẹt phía trước cổ chân do?", "Khớp", "Cơ", "Giày", "Tạ", "Kẹt phía trước thường do khớp, không ép thêm."], ["Giá tạ đặt ngang?", "Giữa ngực", "Vai", "Hông", "Đầu", "Rút tạ chỉ cần duỗi gối."], ["High-bar nằm trên?", "Cơ thang", "Đốt cổ", "Bả vai dưới", "Ngực", "Thanh nằm trên kệ cơ thang, dưới đốt cổ nhô ra."], ["Rút tạ xong lùi mấy bước?", "3 bước", "1 bước", "2 bước", "4 bước", "Lùi 1, lùi 2, bước 3 chỉnh stance."], ["Cùi trỏ khi vác thanh chỉ?", "Xuống dưới", "Ra sau", "Lên trên", "Ra trước", "Cùi trỏ chỉ xuống để lưng trên căng."], ["Tạ đòn: hít gồng lúc nào?", "Trước khi xuống", "Ở đáy", "Khi đứng lên", "Cuối set", "Hít căng và siết trước khi xuống, mỗi rep."], ["Gồng 360°: phình ở đâu?", "Bụng, eo, lưng dưới", "Chỉ ngực", "Chỉ bụng trước", "Vai", "Áp lực trong ổ bụng làm thân cứng như một khối."], ["Lỗi thở làm thân mềm?", "Xả hơi ở đáy", "Hít trước khi xuống", "Giữ hơi qua đáy", "Thở ra khi đứng", "Xả hơi ở đáy là mềm đúng lúc tải nặng nhất."], ["Chóng mặt, mặt đỏ giữa set?", "Dừng set", "Làm nốt", "Tăng tốc", "Thêm tạ", "Đây là dấu hiệu dừng."], ["Thanh đòn đi theo đường?", "Thẳng đứng", "Chéo trước", "Chéo sau", "Vòng cung", "Thanh luôn trên giữa bàn chân."], ["Tempo Back Squat?", "3010", "1010", "2020", "4040", "Hạ 3 giây, không nghỉ đáy, lên 1 giây."], ["Hông vọt lên trước thành?", "Cúi lưng", "Squat chuẩn", "Nhảy", "Lunge", "Hông vọt lên trước dồn tải xuống lưng dưới."], ["Khởi động bậc 1: % tạ chính?", "50%", "10%", "80%", "100%", "Bậc 50% × 6–8 rep, rồi bậc 80%."], ["Bậc 80% làm mấy rep?", "3–5", "10–12", "1", "15–20", "Quen cảm giác nặng mà không mệt."], ["Hiệp chính Back Squat mấy rep?", "6–8", "15–20", "1–2", "30", "Set ngắn giữ gồng bụng và kỹ thuật đến hết set."], ["Leg Curl kích hoạt ở RIR?", "3–4", "0", "1", "Tới thất bại", "Kích hoạt chứ không làm mỏi."], ["PT đứng đâu khi khách Back Squat?", "Chéo 45°", "Ngay sau khách", "Trước mặt", "Ngoài phòng", "PT không đỡ tạ, chỉ đứng chéo 45° quan sát."], ["Thanh chặn so với đáy?", "Thấp hơn vài cm", "Cao hơn", "Ngang hông", "Không cần", "Kẹt ở đáy thì hạ tạ lên thanh chặn."], ["Kẹt ở đáy, khách làm gì?", "Hạ lên thanh chặn", "Ném tạ ra sau", "Chờ PT đỡ", "Cố đứng lên", "Ngồi hết xuống, đặt thanh lên thanh chặn, chui ra."], ["Khi nào khóa đầu thanh?", "Luôn luôn", "Trên 40 kg", "Khi PT nhắc", "Không cần", "Có bánh tạ là khóa, bất kể nặng nhẹ."], ["Cảm nhận cơ tạo khác biệt ở bài?", "Đơn khớp", "Đa khớp", "Mọi bài", "Không bài nào", "Bài đa khớp bằng chứng chưa nghiêng về phía nào."], ["Bài cho cơ thẳng đùi?", "Leg Extension", "Leg Curl", "Half Squat", "Hip Thrust", "Leg Extension chỉ duỗi gối, phát triển cơ thẳng đùi tốt hơn squat."]]};
@@ -757,7 +837,7 @@ E.paintBG = paintBG;
 /* ---------- hạt (particle) dùng chung ---------- */
 function Parts() { this.a = []; }
 Parts.prototype.add = function (x, y, o) { if (this.a.length > 900) return; this.a.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, g: o.g ?? 0, life: o.life || 0.8, t: 0, r: o.r || 3, col: o.col || "#fff", k: o.k || "dot", rot: o.rot || 0, vr: o.vr || 0, drag: o.drag ?? 0.985, add: o.add ?? 1, fade: o.fade ?? 1 }); };
-Parts.prototype.burst = function (x, y, n, cols, o = {}) { for (let i = 0; i < n; i++) { const a = (o.a ?? Math.random() * TAU) + (o.spread ? (Math.random() - 0.5) * o.spread : 0), s = (o.sp || 300) * (0.3 + Math.random() * 0.9); this.add(x, y, { vx: Math.cos(a) * s + (o.vx || 0), vy: Math.sin(a) * s - (o.up || 0), g: o.g ?? 600, life: (o.life || 0.6) * (0.6 + Math.random() * 0.7), r: (o.r || 3) * (0.5 + Math.random()), col: cols[i % cols.length], k: o.k || "dot", rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 12, drag: o.drag, add: o.add }); } };
+Parts.prototype.burst = function (x, y, n, cols, o = {}) { n = Math.max(1, Math.round(n * ((window.TQ_Q && window.TQ_Q.p) || 1))); for (let i = 0; i < n; i++) { const a = (o.a ?? Math.random() * TAU) + (o.spread ? (Math.random() - 0.5) * o.spread : 0), s = (o.sp || 300) * (0.3 + Math.random() * 0.9); this.add(x, y, { vx: Math.cos(a) * s + (o.vx || 0), vy: Math.sin(a) * s - (o.up || 0), g: o.g ?? 600, life: (o.life || 0.6) * (0.6 + Math.random() * 0.7), r: (o.r || 3) * (0.5 + Math.random()), col: cols[i % cols.length], k: o.k || "dot", rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 12, drag: o.drag, add: o.add }); } };
 Parts.prototype.step = function (dt) { const a = this.a; for (let i = a.length - 1; i >= 0; i--) { const p = a[i]; p.t += dt; if (p.t >= p.life) { a.splice(i, 1); continue; } p.vx *= Math.pow(p.drag, dt * 60); p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; } };
 Parts.prototype.draw = function (g, add) { for (const p of this.a) { if (!!p.add !== add) continue; const k = p.t / p.life, al = p.fade ? 1 - k : 1; g.globalAlpha = Math.max(0, al); g.fillStyle = p.col;
   if (p.k === "dot") { g.beginPath(); g.arc(p.x, p.y, p.r * (1 - k * 0.5), 0, TAU); g.fill(); }
@@ -817,7 +897,7 @@ E.stage = function (cfg) {
 
   /* ---- vòng vẽ ---- */
   st.draw = (cv, o = {}) => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, window.devicePixelRatio || 1), cap = 1700 / Math.max(r.width, 1), sc = Math.min(dpr, Math.max(0.6, cap));
+    const r = cv.getBoundingClientRect(), dpr = Math.min((window.TQ_Q && window.TQ_Q.d) || 1.5, window.devicePixelRatio || 1), cap = 1700 / Math.max(r.width, 1), sc = Math.min(dpr, Math.max(0.6, cap));
     const W = Math.max(2, Math.round(r.width * sc)), H = Math.max(2, Math.round(r.height * sc)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const g = cv.getContext("2d"), tn = now(); let dt = Math.min(0.05, tn - S.tPrev); S.tPrev = tn; if (S.hs && tn < S.hs) dt *= 0.12; S.real = (S.real || 0) + Math.min(0.05, tn - (S.tR || tn)); S.tR = tn; S.clock += dt * (S.slow || 1); const t = S.clock;
     const ov = st.overlay ?? (r.width >= 760), gy = H * (ov ? 0.72 : 0.9), unit = ((H * (ov ? 0.42 : 0.38)) / 190) * (tier === "vuong" ? 0.8 : tier === "thuong" ? 0.92 : 1), U = unit; layers(W, H, gy); S.view = { W, H, gy, U };
@@ -2049,7 +2129,7 @@ go(ADMIN ? "admin" : "title");
   /* ---- trạng thái ---- */
   let P = null; /* {L, lobby, room, host, opp, seed, qs, i, hp:[me,opp], ...} */
   const myInfo = () => ({ name: PLAYER || "Khách", team: ME });
-  function leave() { if (!P) return; clearTimeout(P.botT); clearTimeout(P.tmo); clearInterval(P.clkI); P.lobby && P.lobby.close(); P.room && P.room.close(); P = null; stopRaf(); }
+  function leave() { if (!P) return; clearInterval(P.hbI); clearTimeout(P.botT); clearTimeout(P.tmo); clearInterval(P.clkI); P.lobby && P.lobby.close(); P.room && P.room.close(); P = null; stopRaf(); }
 
   /* ---- sảnh ---- */
   function vPvp() { leave(); S.ph = "pvp"; stopRaf(); try { hdr(); M.scene("map"); } catch (e) {}
@@ -2079,6 +2159,7 @@ go(ADMIN ? "admin" : "title");
   function qsFor(L, seed) { const r = rng(seed), sh = sshuf(window.shortRows ? shortRows(L, true) : [], r), lg = sshuf(lvBank(L) || window.QBANK, r), out = [];
     for (let i = 0; i < QN; i++) { const wantLong = i % 3 === 2 || !sh.length; if (wantLong && lg.length) out.push({ row: lg.pop(), short: false }); else if (sh.length) out.push({ row: sh.pop(), short: true }); else if (lg.length) out.push({ row: lg.pop(), short: false }); else break; }
     return out.map(({ row, short }) => { const o = [row[1], row[2], row[3], row[4]], ord = sshuf([0, 1, 2, 3], r); return { text: row[0], o: ord.map((j) => o[j]), a: ord.indexOf(0), why: row[5], short }; }); }
+  const SV = { get() { try { return JSON.parse(localStorage.getItem("tq-pv-" + (PLAYER || "")) || "null"); } catch (e) { return null; } }, put() { if (!P || P.bot || !P.roomName) return; try { localStorage.setItem("tq-pv-" + (PLAYER || ""), JSON.stringify({ room: P.roomName, i: P.i, ms: P.ms[0], ok: P.ok[0], hp: P.hp, done: P.state === "end" ? 1 : 0, at: Date.now() })); } catch (e) {} }, can(room) { const s = this.get(); return !!(s && s.room === room && !s.done && Date.now() - s.at < 15 * 60000); } };
   const dmgOf = (sp) => Math.round(6 + 6 * Math.max(0, Math.min(1, sp)));
   function hpUI() { if (!P) return; const a = $("hp0"), b = $("hp1"); if (a) a.style.width = Math.max(0, P.hp[0]) + "%"; if (b) b.style.width = Math.max(0, P.hp[1]) + "%"; }
   function startMatch(o) { if (!P) return; clearTimeout(P.botT); const L = P.L;
@@ -2086,15 +2167,16 @@ go(ADMIN ? "admin" : "title");
     if (o.host && o.seed == null) o.seed = Math.floor(Math.random() * 1e9);
     Object.assign(P, { state: "fight", host: o.host, bot: !!o.bot, opp: o.opp, seed: o.seed, qs: qsFor(L, o.seed), i: -1, hp: [HP0, HP0], ok: [0, 0], ms: [0, 0], fin: [false, false], seen: {}, last: Date.now(), t0: 0 });
     P.lobby.track(Object.assign(myInfo(), { L, st: "fight" }));
-    if (!o.bot) { P.room = chan("pvp-" + o.room, onRoom); P.room.send({ t: "hi" }); }
+    if (!o.bot) { P.roomName = String(o.room); const sv = SV.can(P.roomName) ? SV.get() : null; if (sv) { P.i = sv.i; P.ms[0] = sv.ms || 0; P.ok[0] = sv.ok || 0; if (Array.isArray(sv.hp)) P.hp = [Number(sv.hp[0]) || 0, Number(sv.hp[1]) || 0]; P.resumed = true; }
+      P.room = chan("pvp-" + o.room, onRoom); P.room.send({ t: "hi" }); P.hbI = setInterval(() => { if (P && P.room && P.state === "fight") P.room.send({ t: "st", hp: P.hp, fin: P.fin[0], ms: P.ms[0] }); }, 2000); SV.put(); }
     P.st = makeStage(L, { team: ME, rival: TK[o.opp.team] ? o.opp.team : "rival" }); P.st.intro = null;
     const T = TK[ME], same = o.opp.team === ME, R0 = TK[o.opp.team] || { n: "Kiếm sĩ", c: "#ccc", kj: "" }, R = same ? Object.assign({}, R0, { c: "#e8e8f0", n: R0.n + " · áo bạc" }) : R0;
     app.innerHTML = `<div class="bs bsx t-co"><div class="bst"><canvas id="bcv"></canvas><div class="pvhp"><span class="nm" style="color:${T.c}">${esc(PLAYER || "Bạn")}<small>${T.kj} ${esc(T.n)}</small></span><div class="hpb"><i id="hp0" style="width:100%;background:${T.c}"></i></div><span class="clk" id="pclk">3</span><div class="hpb r"><i id="hp1" style="width:100%;background:${R.c}"></i></div><span class="nm" style="color:${R.c};text-align:right">${esc(o.opp.name)}<small>${R.kj} ${esc(R.n)}</small></span></div></div><div class="bq" id="bq"><p class="srch" style="text-align:center;margin:8px 0">Đối thủ: ${esc(o.opp.name)}</p></div></div>`;
     try { M.play("b:" + ME + ":pvp"); A.taiko(0); A.taiko(0.4); } catch (e) {}
     (function f() { const cv = $("bcv"); if (!cv || !P || S.ph !== "pvp") return; P.st.draw(cv); const c = P.cur; if (c && c.open) { const rem = c.dl - performance.now(), tm = $("btm"); if (tm) { tm.style.width = Math.max(0, (rem / ((c.qt || QT) * 1000)) * 100) + "%"; tm.classList.toggle("hot", rem < (c.qt || QT) * 300); } if (rem <= 0) myAnswer(-1); } if (P.t0 && P.state === "fight") { const el = $("pclk"); if (el) el.textContent = ((performance.now() - P.t0) / 1000).toFixed(1); } RAF = requestAnimationFrame(f); })();
-    let n = 3; const ck = () => { if (!P) return; const el = $("pclk"); if (el) el.textContent = n > 0 ? n : "ĐẤU!"; P.st.say(n > 0 ? String(n) : "ĐẤU!", "#ffd86a", { big: 1 }); try { A.tone(n > 0 ? 440 : 880, 0.2, "square", 0.05); } catch (e) {} if (n-- > 0) setTimeout(ck, 800); else setTimeout(() => { if (!P) return; P.t0 = performance.now(); nextQ(); if (P.bot) botLoop(); }, 500); };
+    hpUI(); let n = P.resumed ? 1 : 3; const ck = () => { if (!P) return; const el = $("pclk"); if (el) el.textContent = n > 0 ? n : "ĐẤU!"; P.st.say(n > 0 ? String(n) : "ĐẤU!", "#ffd86a", { big: 1 }); try { A.tone(n > 0 ? 440 : 880, 0.2, "square", 0.05); } catch (e) {} if (n-- > 0) setTimeout(ck, 800); else setTimeout(() => { if (!P) return; P.t0 = performance.now(); nextQ(); if (P.bot) botLoop(); }, 500); };
     setTimeout(ck, 500);
-    P.clkI = setInterval(() => { if (!P || P.bot || P.state !== "fight") return; if (Date.now() - P.last > 25000) { P.st.say("ĐỐI THỦ RỜI TRẬN", "#d9d2c8"); finish(1, true); } }, 3000); }
+    P.clkI = setInterval(() => { if (!P || P.bot || P.state !== "fight") return; const q = Date.now() - P.last, el = $("pvnote"); if (q > 45000) { P.st.say("ĐỐI THỦ RỜI TRẬN", "#d9d2c8"); finish(1, true); } else if (q > 8000) { if (!el) { const d = document.createElement("div"); d.id = "pvnote"; d.className = "pvnote"; document.querySelector(".bst")?.appendChild(d); } const e2 = $("pvnote"); if (e2) e2.textContent = `Đối thủ mất kết nối · chờ ${Math.max(0, Math.ceil((45000 - q) / 1000))} giây`; } else if (el) el.remove(); }, 1000); }
   function nextQ() { if (!P || P.state !== "fight") return; const i = P.i + 1; if (i >= QN) { P.fin[0] = true; P.room && P.room.send({ t: "fin", ms: P.ms[0] }); $("bq").innerHTML = `<p class="srch" style="text-align:center;margin:10px 0">Hết câu · chờ đối thủ…</p>`; return check(); }
     P.i = i; const q = P.qs[i]; const qt = window.qTime ? qTime(q, 2.5) : QT; P.cur = { i, open: true, qt, t0: performance.now(), dl: performance.now() + qt * 1000 };
     $("bq").classList.toggle("short", !!q.short); $("bq").innerHTML = `<div class="bqh"><span class="tag m-four"><i class="qk ${q.short ? "" : "big"}">${q.short ? "PHẢN XẠ" : "TUYỆT KỸ"}</i>Câu ${i + 1}/${QN}</span><span class="bsec">${P.cur.qt} giây</span></div><div class="btl"><i id="btm"></i></div><h2>${esc(q.text)}</h2><div class="ops bops m-four">${q.o.map((s, k) => `<button class="op" data-pvb="${k}" type="button"><b>${k + 1}</b><span>${esc(s)}</span></button>`).join("")}</div><div class="bwhy" id="bwhy">${P.lastWhy || ""}</div>`; }
@@ -2105,19 +2187,20 @@ go(ADMIN ? "admin" : "title");
       if (chainN) { const list = Array.from({ length: top + 1 }, (_, x) => x).slice(-chainN); P.st.say(chainN > 1 ? "CHUỖI " + chainN + " THỨC" : "LIÊN THỨC", TK[ME].c, { big: 1 }); P.st.combo(list, () => P && P.st.rivalHurt(), () => {}); setTimeout(() => { if (P) P.st.cin = false; }, 900 * list.length + 600); } else if (sp > 0.5) P.st.playForm(Math.floor(Math.random() * (maxF + 1)), false, () => P && P.st.rivalHurt(), () => {}); else { P.st.quick(() => {}); setTimeout(() => P && P.st.rivalHurt(), 250); }
       P.st.say("-" + d, "#ffd86a"); try { A.slash(); A.ok(); } catch (e) {} hpUI(); }
     else { P.streak = 0; P.room && P.room.send({ t: "miss", i: c.i, n: PLAYER }); try { A.bad(); } catch (e) {} }
-    setTimeout(() => { if (!check()) nextQ(); }, ok ? 280 : 500); }
+    SV.put(); setTimeout(() => { if (!check()) nextQ(); }, ok ? 280 : 500); }
   function takeHit(d) { if (!P || P.state !== "fight") return; P.ok[1]++; P.hp[0] = Math.max(0, P.hp[0] - d); const maxF = Math.min(9, P.L); P.st.rivalForm(Math.floor(Math.random() * (maxF + 1)), () => P && P.st.meHurt(), () => {}); P.st.say("-" + d, "#ff6a70"); try { A.slash(); } catch (e) {} hpUI(); check(); }
   function onRoom(m) { if (!P || P.state !== "fight") return; P.last = Date.now();
     if (m.t === "hit") { if (P.seen[m.i]) return; P.seen[m.i] = 1; takeHit(Math.max(0, Math.min(24, Number(m.d) || 0))); }
     else if (m.t === "miss") { P.seen[m.i] = 1; }
-    else if (m.t === "end") { if (P.tour) finish(m.w > 0 ? -1 : m.w < 0 ? 1 : 0, false, true); }
+    else if (m.t === "end") { finish(m.w > 0 ? -1 : m.w < 0 ? 1 : 0, false, true); }
+    else if (m.t === "st") { const h = m.hp || []; const mine = Number(h[1]), theirs = Number(h[0]); if (isFinite(mine) && mine < P.hp[0]) { P.hp[0] = Math.max(0, mine); try { P.st.meHurt(); } catch (e) {} hpUI(); } if (isFinite(theirs) && theirs < P.hp[1]) { P.hp[1] = Math.max(0, theirs); hpUI(); } if (m.fin && !P.fin[1]) { P.fin[1] = true; P.ms[1] = Number(m.ms) || 0; } check(); }
     else if (m.t === "fin") { P.fin[1] = true; P.ms[1] = Number(m.ms) || 0; check(); } }
   function botLoop() { let j = 0; const step = () => { if (!P || P.state !== "fight" || !P.bot) return; if (j >= QN) { P.fin[1] = true; check(); return; } const qt = window.qTime && P.qs[j] ? qTime(P.qs[j], 2.5) : QT, t = (0.3 + Math.random() * 0.6) * qt * 1000, acc = 0.62 + Math.min(0.25, P.L * 0.025);
       P.botT = setTimeout(() => { if (!P || P.state !== "fight") return; P.ms[1] += t; if (Math.random() < acc) takeHit(Math.round(dmgOf(1 - t / (qt * 1000)) * (P.qs[j] && P.qs[j].short ? 0.6 : 1.5))); j++; step(); }, t); }; step(); }
   function check() { if (!P || P.state !== "fight") return true; const [a, b] = P.hp;
     if (a <= 0 || b <= 0) { finish(a <= 0 && b <= 0 ? 0 : a <= 0 ? -1 : 1); return true; }
     if (P.fin[0] && P.fin[1]) { finish(a > b ? 1 : a < b ? -1 : P.ms[0] < P.ms[1] ? 1 : P.ms[0] > P.ms[1] ? -1 : 0); return true; } return false; }
-  function finish(w, forfeit, quiet) { if (!P || P.state === "end") return; P.state = "end"; if (P.tour && w === 0) w = (P.seed % 2 === 0) === (String(PLAYER) < String(P.opp.name)) ? 1 : -1; if (P.room && !quiet) P.room.send({ t: "end", n: PLAYER, w }); if (P.tour) { try { P.tour.onEnd(w); } catch (e) {} } if (P.cur) P.cur.open = false; clearTimeout(P.botT); clearInterval(P.clkI); const st = P.st, sec = P.t0 ? ((performance.now() - P.t0) / 1000).toFixed(1) : "0";
+  function finish(w, forfeit, quiet) { if (!P || P.state === "end") return; P.state = "end"; if (P.tour && w === 0) w = (P.seed % 2 === 0) === (String(PLAYER) < String(P.opp.name)) ? 1 : -1; if (P.room && !quiet) { const rm = P.room, em = { t: "end", n: PLAYER, w }; rm.send(em); [1000, 2500].forEach((d) => setTimeout(() => { try { rm.send(em); } catch (e) {} }, d)); } SV.put(); clearInterval(P.hbI); if (P.tour) { try { P.tour.onEnd(w); } catch (e) {} } if (P.cur) P.cur.open = false; clearTimeout(P.botT); clearInterval(P.clkI); const st = P.st, sec = P.t0 ? ((performance.now() - P.t0) / 1000).toFixed(1) : "0";
     if (w > 0) { st.down("foe"); st.say("K.O.", "#ffd86a", { big: 1 }); setTimeout(() => P && P.st.win("me"), 900); try { A.boom(); } catch (e) {} } else if (w < 0) { st.down("me"); st.say("K.O.", "#ff5a60", { big: 1 }); setTimeout(() => P && P.st.win("foe"), 900); } else st.say("HOÀ", "#d9d2c8", { big: 1 });
     setTimeout(() => { if (!P) return; $("bq").innerHTML = `<div class="bend ${w > 0 ? "w" : "l"}" style="text-align:center"><p class="pvres ${w > 0 ? "w" : "l"}">${w > 0 ? "CHIẾN THẮNG" : w < 0 ? "THẤT BẠI" : "HOÀ"}</p><p>${forfeit ? "Đối thủ đã rời trận. " : ""}Bạn chém trúng ${P.ok[0]} nhát · đối thủ ${P.ok[1]} nhát · máu còn ${P.hp[0]} – ${P.hp[1]} · trận đấu ${sec} giây</p><div class="mcb">${P.tour ? `<button class="go" data-a="tour" type="button">Về bảng đấu ▸</button>` : `<button class="go" data-pva="again" type="button">Đấu trận khác ▸</button><button class="go alt" data-a="map" type="button">Về bản đồ</button>`}</div></div>`; }, 1800); }
   function match(o) { leave(); S.ph = "pvp"; stopRaf(); try { hdr(); } catch (e) {} P = { L: o.L, state: "lobby", peers: [], lobby: { track() {}, close() {}, send() {} }, tour: o }; startMatch({ room: o.room, seed: o.seed, host: true, opp: o.opp }); }
@@ -2132,7 +2215,7 @@ go(ADMIN ? "admin" : "title");
   document.addEventListener("keydown", (e) => { if (!P || S.ph !== "pvp" || !P.cur || !P.cur.open) return; const k = "1234".indexOf(e.key); if (k >= 0) { e.preventDefault(); myAnswer(k); } });
   const _go = go; go = function (ph) { if (P && ph !== "pvp") leave(); return _go(ph); };
   const _vMap = vMap; vMap = function () { _vMap(); const box = app.querySelector(".lve"); if (box && !box.querySelector("[data-a=pvp]")) { const d = document.createElement("div"); d.className = "mcb"; d.innerHTML = `<button class="go" data-a="pvp" type="button">⚔ Đấu PT 1-1 ▸</button>`; const h1 = box.querySelector("h1"); h1 && h1.nextElementSibling ? h1.nextElementSibling.after(d) : box.appendChild(d); } };
-  window.TQPVP = { open: vPvp, bot: () => { vPvp(); startMatch({ bot: true }); }, chan, uid, leave, match };
+  window.TQPVP = { open: vPvp, bot: () => { vPvp(); startMatch({ bot: true }); }, chan, uid, leave, match, canResume: (room) => SV.can(String(room)) };
 })();
 
 ;(function(){ var module, exports, define;
@@ -4484,11 +4567,13 @@ window.qrcode = qrcode; })();
 .trot{position:fixed;inset:0;z-index:99999;background:rgba(8,3,5,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;font-family:var(--f,Nunito)}
 .trot b{font-size:22px;font-weight:900;color:#ffd86a}.trot span{color:#cbb;font-size:14px;max-width:300px}.trot button{margin-top:8px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:10px 18px;font:800 14px var(--f,Nunito)}
 .trph{width:54px;height:92px;border:4px solid #ffd86a;border-radius:12px;animation:trot 2.2s ease-in-out infinite}@keyframes trot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+.tph{display:flex;flex-direction:column;gap:8px;min-height:0}.trt{display:flex;gap:6px;overflow-x:auto;align-items:center;padding-bottom:2px}.trt .ib{flex:none;min-height:38px;padding:6px 14px;font-size:13.5px}.trc{margin-left:auto;flex:none;font:900 14px var(--f,Nunito);color:#ffd86a;padding:0 6px}
+.tgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.tgr .tpl{min-height:30px;font-size:13px;padding:5px 9px}.tgr .tma button{min-height:34px}
 .tnote{background:#2a1a1c;border-left:4px solid #ffd86a;border-radius:8px;padding:10px 12px;font-weight:800}`;
   document.head.appendChild(css);
 
   let joinCode = ""; try { const hm = /^#giai-([a-z0-9]{3,8})$/i.exec(location.hash); if (hm) sessionStorage.setItem("tq-tour-code", hm[1].toUpperCase()); joinCode = sessionStorage.getItem("tq-tour-code") || ""; } catch (e) {}
-  let lastCnt = -1, joinMsg = "", T = ROSTER._tour || null, CH = null, net = "", resP = null, wantReg = false, W = null, saveT = 0, cutOn = false, pend = false, arm = "", cancelArm = 0, adMsg = "";
+  let bkR = -1, bkT = "", lastCnt = -1, joinMsg = "", T = ROSTER._tour || null, CH = null, net = "", resP = null, wantReg = false, W = null, saveT = 0, cutOn = false, pend = false, arm = "", cancelArm = 0, adMsg = "";
   const adm = () => !!(AD && AD.code) && (S.ph === "admin" || (S.ph === "tourw" && W && W.back === "admin"));
   const names = () => TEAMS.flatMap((t) => ROSTER[t.k] || []);
   const teamOf = (n) => (TEAMS.find((t) => (ROSTER[t.k] || []).includes(n)) || TEAMS[0]).k;
@@ -4526,12 +4611,15 @@ window.qrcode = qrcode; })();
 
   /* ---------- bảng đấu ---------- */
   function bracket(isAd) { if (!T || !T.rounds) return ""; const n = T.rounds.length;
-    const two = !(n < 2 || innerWidth < 900), lim = !two ? 22 : n >= 5 ? 11 : n === 4 ? 15 : 19, all = T.regs || [];
+    const two = !(n < 2 || innerWidth < 900), mineOf = (m) => (PLAYER && !isAd && (m.a === PLAYER || m.b === PLAYER) ? 1 : 0), lim = innerHeight <= 520 && innerWidth > innerHeight ? 17 : !two ? 22 : n >= 5 ? 11 : n === 4 ? 15 : 19, all = T.regs || [];
     const ab = (x) => { const p = x.trim().split(/\s+/); return p.length < 2 ? x : p.slice(0, -1).map((w) => w[0].toUpperCase() + ".").join("") + p[p.length - 1]; };
     const sn = (x) => { if (x.length <= lim) return x; const s = ab(x); return all.some((o) => o !== x && ab(o) === s) ? x : s; };
     const mt = (m) => { const row = (x) => { const k = x ? teamOf(x) : "", cls = !x ? "e" : m.w === x ? "w" : m.w ? "l" : "", can = isAd && x && m.a && m.b && !m.bye, ar = arm === m.id + "|" + x; return `<div class="tpl ${cls} ${ar ? "arm" : ""}" style="--c:${x ? TK[k].c : "#444"}" ${x ? `title="${esc(x)}"` : ""} ${can ? `data-ta="win" data-id="${m.id}" data-w="${esc(x)}"` : ""}>${x ? (ar ? "Bấm lần nữa: " + esc(sn(x)) + " thắng" : esc(sn(x))) : m.bye ? "(miễn đấu)" : "chờ vòng trước"}</div>`; };
         const mine = PLAYER && (m.a === PLAYER || m.b === PLAYER) && !isAd, ready = m.a && m.b && !m.bye;
         return `<div class="tmt ${m.st} ${mine ? "me" : ""}">${row(m.a)}${row(m.b)}<div class="tma">${m.st === "live" ? `<span class="tlive">● ĐANG ĐẤU</span><button data-ta="watch" data-id="${m.id}" class="hot" type="button">Xem trực tiếp</button>` : ""}${m.conf ? `<span class="twarn">Hai bên báo kết quả khác nhau</span>` : ""}${isAd && ready && m.st === "wait" ? `<button data-ta="start" data-id="${m.id}" class="hot" type="button">▶ Bắt đầu</button>` : ""}${isAd && ready && m.st !== "wait" ? `<button data-ta="start" data-id="${m.id}" type="button">↺ Đấu lại</button>` : ""}</div></div>`; };
+    const phone = innerHeight <= 520 && innerWidth > innerHeight;
+    if (phone) { let cur = T.rounds.findIndex((ms) => ms.some((m) => m.st !== "done")); if (cur < 0) cur = n - 1; if (bkT !== T.id) { bkT = T.id; bkR = -1; } const r = bkR >= 0 && bkR < n ? bkR : cur, ms = T.rounds[r].slice().sort((x, y) => (mineOf(y) - mineOf(x)) || ((y.st === "live") - (x.st === "live")));
+      return `<div class="tph"><div class="trt">${T.rounds.map((x, i) => `<button class="ib ${i === r ? "on" : ""}" data-ta="rnd" data-r="${i}" type="button">${rName(i, n)}${i === cur && T.st !== "done" ? " ●" : ""}</button>`).join("")}${T.champ ? `<span class="trc">Quán quân: ${esc(sn(T.champ))}</span>` : ""}</div><div class="tgr">${ms.map(mt).join("")}</div></div>`; }
     if (!two) return `<div class="tbk">${T.rounds.map((ms, r) => `<div class="tcol"><h3>${rName(r, n)}</h3><div class="tms">${ms.map(mt).join("")}</div></div>`).join("")}</div>`;
     const col = (r, side) => { const ms = T.rounds[r], h = ms.length / 2, part = side === "L" ? ms.slice(0, h) : ms.slice(h); let body = ""; if (part.length === 1) body = `<div class="tpair one">${mt(part[0])}</div>`; else for (let i = 0; i < part.length; i += 2) body += `<div class="tpair">${mt(part[i])}${mt(part[i + 1])}</div>`; return `<div class="tcol"><h3>${rName(r, n)}</h3><div class="tms">${body}</div></div>`; };
     const L = [], R = []; for (let r = 0; r < n - 1; r++) { L.push(col(r, "L")); R.unshift(col(r, "R")); }
@@ -4569,7 +4657,7 @@ window.qrcode = qrcode; })();
   let pollI = 0; function poll() { if (pollI) return; pollI = setInterval(async () => { if (S.ph !== "tour" && S.ph !== "tourw" && S.ph !== "pvp") { if (S.ph !== "admin") { clearInterval(pollI); pollI = 0; } return; } if (adm() || !SB.url) return;
       try { const res = await fetch(SB.url + "/rest/v1/tq_config?key=eq.roster&select=data", { headers: sbH() }); if (!res.ok) return; const j = await res.json(), nt = j[0] && j[0].data ? j[0].data._tour || null : undefined; if (nt !== undefined) take(nt, true); } catch (e) {} }, 6000); }
   function take(nt, fromDb) { if (adm()) return; if (nt && T && nt.id === T.id && (nt.v || 0) <= (T.v || 0)) return; if (!nt && !T) return; if (nt && T && nt.id !== T.id && fromDb && (nt.at || 0) < (T.at || 0)) return; if (!nt && fromDb && T && Date.now() - (T.at || 0) < 15000) return; T = nt; if (T) ROSTER._tour = T; else delete ROSTER._tour; if (T && wantReg && T.regs && T.regs.includes(PLAYER)) wantReg = false; if (resP) { const f = find(resP.id); if (!f || f.m.seed !== resP.seed || f.m.st === "done") resP = null; } watchSync(); renderTour(); checkMine(); }
-  function checkMine() { if (!PLAYER || !T || T.st !== "run" || S.ph !== "tour" || cutOn || pend) return; const m = T.rounds.flat().find((x) => x.st === "live" && (x.a === PLAYER || x.b === PLAYER)); if (!m) return; const key = T.id + "-" + m.id + "-" + m.seed; if (playedGet().includes(key)) return;
+  function checkMine() { if (!PLAYER || !T || T.st !== "run" || S.ph !== "tour" || cutOn || pend) return; const m = T.rounds.flat().find((x) => x.st === "live" && (x.a === PLAYER || x.b === PLAYER)); if (!m) return; const key = T.id + "-" + m.id + "-" + m.seed; if (playedGet().includes(key) ? !PV.canResume(key) : false) return;
     pend = true; const opp = m.a === PLAYER ? m.b : m.a, el = $("tmine"); let n = 3; try { A.taiko(0); } catch (e) {}
     const tick = () => { const e2 = $("tmine"); if (e2) e2.textContent = `Trận của bạn gặp ${opp} bắt đầu sau ${n}…`; if (n-- > 0) return setTimeout(tick, 900); pend = false; if (S.ph !== "tour") return; playedAdd(key);
       PV.match({ L: T.L, room: key, seed: m.seed, opp: { name: opp, team: teamOf(opp) }, onEnd: (w) => { resP = { id: m.id, seed: m.seed, w: w > 0 ? PLAYER : opp }; CH && CH.send(Object.assign({ t: "res" }, resP)); } }); }; tick(); }
@@ -4664,6 +4752,9 @@ window.qrcode = qrcode; })();
   function goLand() { if (landTried || !isPhone()) return; landTried = true; const lock = () => { try { return screen.orientation.lock("landscape"); } catch (e) { return Promise.reject(e); } }; const el = document.documentElement, fs = el.requestFullscreen || el.webkitRequestFullscreen;
     let p; try { p = fs ? Promise.resolve(fs.call(el)).then(lock) : lock(); } catch (e) { p = Promise.reject(e); } Promise.resolve(p).catch(() => {}).then(() => setTimeout(rotHint, 700)); }
   document.addEventListener("click", () => { if (PLAYER && !ADMIN) goLand(); }, true);
+  /* trong khung xoay ngang: toàn màn hình do trang ngoài đảm nhiệm */
+  const FRAMED = /[?&]tqf=1/.test(location.search); let fsAuto = false;
+  if (FRAMED) document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest('[data-a="fs"],[data-ta="full"]'); if (b) { e.stopPropagation(); e.preventDefault(); try { parent.postMessage({ tq: "fs" }, "*"); } catch (er) {} return; } if (PLAYER && !fsAuto) { fsAuto = true; try { parent.postMessage({ tq: "fs", auto: 1 }, "*"); } catch (er) {} } }, true);
   const _tl = tryLogin; tryLogin = function (n) { let hit = null; try { hit = findPlayer(n).hit; } catch (e) {} _tl(n); if (hit) goLand(); if (joinCode && hit) setTimeout(() => { if (S.ph === "title" && PLAYER) vTour(); }, 900); };
   /* ---------- gắn vào game ---------- */
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-ta],[data-a=tour]"); if (!b) return; try { A.c(); } catch (er) {}
@@ -4671,6 +4762,7 @@ window.qrcode = qrcode; })();
     if (a === "watch") return watch(b.dataset.id); if (a === "unwatch") return closeWatch();
     if (a === "join") { if (!PLAYER || !T || T.st !== "reg") return; const v = (($("tcode") || {}).value || "").trim().toUpperCase(); if (v === T.code) { joinCode = v; joinMsg = ""; try { sessionStorage.setItem("tq-tour-code", v); } catch (er) {} } else joinMsg = "Mã phòng không đúng."; return renderTour(); }
     if (!isAd) return; if (a !== "cancel") cancelArm = 0; if (a !== "win") arm = ""; adMsg = "";
+    if (a === "rnd") { bkR = Number(b.dataset.r); return adm() ? renderAdmin() : renderTour(); }
     if (a === "copy") { try { navigator.clipboard.writeText(joinUrl()).then(() => { adMsg = "Đã chép: " + joinUrl(); renderAdmin(); }, () => { adMsg = "Không chép tự động được, link phòng: " + joinUrl(); renderAdmin(); }); } catch (er) { adMsg = "Link phòng: " + joinUrl(); renderAdmin(); } return; }
     if (a === "open") { lastCnt = -1; T = { id: Date.now().toString(36), code: mkCode(), st: "reg", L: Number(($("tlv") || {}).value) || 0, regs: [], at: Date.now() }; return commit(); }
     if (!T) return;
@@ -4755,6 +4847,29 @@ window.TQ_MUSIC={"map": "data:audio/mpeg;base64,SUQzBAAAAAltd1RJVDIAAAAXAAADTW9v
   if (M.tm) { const id0 = M.id; synthStop(); M.play(id0); }
   /* nhạc dồn lên khi đang có chuỗi, khi sắp hết giờ và theo pha Quỷ Vương */
   setInterval(() => { try { if (!M.song || !M.song.battle) return; const b = typeof B !== "undefined" ? B : null; let x = 1; if (b && !b.over) { if (b.streak >= 3) x += 0.05; if (b.tier === "vuong") x += 0.05 * ((b.vph || 1) - 1); if (document.querySelector(".bsx.hot")) x += 0.04; } M.bst = x; } catch (e) {} }, 400);
+})();
+
+/* ---------- v64: tiện cho điện thoại — nút menu gom các nút thanh trên, rung khi trúng đòn ---------- */
+(function () {
+  try { const h = document.querySelector("#app>header"), bs = h ? [...h.querySelectorAll(":scope>.ib")] : []; if (h && bs.length) { const w = document.createElement("div"); w.id = "hm"; bs[0].before(w); bs.forEach((b) => w.appendChild(b)); const m = document.createElement("button"); m.id = "hmenu"; m.type = "button"; m.className = "ib"; m.setAttribute("aria-label", "Menu"); m.textContent = "☰"; w.before(m);
+      document.addEventListener("click", (e) => { if (e.target.closest("#hmenu")) { h.classList.toggle("open"); return; } if (!e.target.closest("#hm") || e.target.closest('[data-a="fs"]')) h.classList.remove("open"); }, true); } } catch (e) {}
+  const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+  const wrap = (k, p) => { const f = A[k]; if (typeof f !== "function") return; A[k] = function (...a) { vib(typeof p === "function" ? p(a) : p); return f.apply(this, a); }; };
+  /* thêm nút "Cài như ứng dụng" vào menu */
+  try { const hm = document.getElementById("hm"), alone = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone; if (hm && !alone) { const b = document.createElement("button"); b.id = "hinst"; b.type = "button"; b.className = "ib"; b.textContent = "Cài như ứng dụng"; hm.appendChild(b);
+      b.addEventListener("click", () => { try { parent !== window && parent.postMessage({ tq: "install" }, "*"); } catch (e) {} const ios = /iP(hone|ad|od)/.test(navigator.userAgent); const d = document.createElement("div"); d.className = "trot"; d.innerHTML = `<b>Đưa Trảm Quỷ ra màn hình chính</b><span>${ios ? "Mở trang này bằng Safari, bấm nút Chia sẻ (ô vuông có mũi tên lên) rồi chọn “Thêm vào MH chính”." : "Nếu máy hiện hộp “Cài đặt ứng dụng” thì bấm Cài đặt. Nếu không, mở menu ⋮ của Chrome rồi chọn “Thêm vào màn hình chính”."} Lần sau mở từ biểu tượng 斬 là game chạy toàn màn hình${ios ? "" : ", tự nằm ngang"}.</span><button type="button">Đã hiểu</button>`; d.querySelector("button").onclick = () => d.remove(); document.body.appendChild(d); }); } } catch (e) {}
+  /* giữ màn hình sáng khi đang mở game */
+  let wl = null; const keep = () => { try { if (!wl && navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").then((l) => { wl = l; l.addEventListener("release", () => { wl = null; }); }).catch(() => {}); } catch (e) {} };
+  document.addEventListener("click", keep, true); document.addEventListener("visibilitychange", () => { if (!document.hidden) keep(); });
+  /* chặn thao tác thừa trên màn cảm ứng */
+  ["gesturestart", "gesturechange"].forEach((k) => document.addEventListener(k, (e) => e.preventDefault(), { passive: false }));
+  document.addEventListener("contextmenu", (e) => { if (matchMedia("(pointer:coarse)").matches && !e.target.closest("input,textarea")) e.preventDefault(); });
+  /* máy yếu: tự giảm hiệu ứng khi khung hình tụt */
+  (function () { const Q = (window.TQ_Q = { p: 1, d: 1.5, lv: 0 }), set = (lv) => { Q.lv = lv; Q.p = [1, 0.5, 0.25][lv]; Q.d = [1.5, 1, 0.75][lv]; document.documentElement.classList.toggle("lowfx", lv > 0); try { sessionStorage.setItem("tq-fx", lv); } catch (e) {} }; try { const s = Number(sessionStorage.getItem("tq-fx")) || 0; if (s) set(Math.min(2, s)); } catch (e) {}
+    let last = 0, n = 0, sum = 0, bad = 0; (function f(t) { requestAnimationFrame(f); const fight = S.ph === "boss" || S.ph === "pvp"; if (!fight || document.hidden) { last = 0; return; } if (last) { const dt = t - last; if (dt < 250) { sum += dt; n++; } } last = t; if (n >= 90) { const avg = sum / n; n = 0; sum = 0; if (avg > 26) { if (++bad >= 2 && Q.lv < 2) { set(Q.lv + 1); bad = 0; } } else bad = 0; } })(0); })();
+  wrap("hurt", 70); wrap("bad", [25, 50, 25]); wrap("ok", 18); wrap("slash", (a) => (a[0] ? 35 : 0)); wrap("boom", 90);
+  /* game đã sẵn sàng: gỡ màn chờ */
+  try { const l = document.getElementById("tqload"); l && l.remove(); parent !== window && parent.postMessage({ tq: "ready" }, "*"); } catch (e) {}
 })();
 </script>
 </body></html>
