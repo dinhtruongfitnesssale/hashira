@@ -744,7 +744,7 @@ E.bolt = bolt;
 /* =================== SÂN KHẤU TRẬN ĐẤU =================== */
 /* cfg: { L, team, foe: 'demon' | {team}, demon: descriptor, tier } */
 E.stage = function (cfg) {
-  const T = E.TEAM[cfg.team] || E.TEAM.viem, D = cfg.demon, tier = cfg.tier || "co", isPvp = !!cfg.rival, RT = isPvp ? E.TEAM[cfg.rival] || E.TEAM.rival : null;
+  const T = E.TEAM[cfg.team] || E.TEAM.viem, D = cfg.demon, tier = cfg.tier || "co", isPvp = !!cfg.rival, RT = isPvp ? (cfg.rival === cfg.team && E.TEAM[cfg.rival] ? Object.assign({}, E.TEAM[cfg.rival], { c: "#e8e8f0", c2: "#ffffff", haori: "#15151c", lin: "#d6d9ff", mirror: true }) : E.TEAM[cfg.rival] || E.TEAM.rival) : null;
   const TSC = { co: 1.12, ha: 1.42, thuong: 1.72, vuong: 1.9 }[tier] || 1.1;
   const S = { L: cfg.L || 0, f: { m: "idle", t: 0 }, d: { m: "idle", t: 0 }, txt: [], zoom: 1, zc: 1, p2: false, stun: false, chain: 0, hits: 0, push: 0, lift: 0, cin: false, lb: 0,
     shk: 0, fl: [], parts: new Parts(), amb: new Parts(), trailA: [], trailB: [], stA: {}, stB: {}, arcs: [], bolts: [], waves: [], slow: 1, tPrev: now(), clock: 0, intro: cfg.intro ? { t: now() } : null, cap: null, cn: null, dark: 0, light: 1, view: { W: 0, H: 0 } };
@@ -793,7 +793,7 @@ E.stage = function (cfg) {
     const fm = S.f, fe = t - fm.t, reachX = foeX - (isPvp ? U * 70 : dS * 58) - U * 20;
     const impact = (heavy, n) => { const hx = foeX - (isPvp ? U * 20 : dS * 18), hy = gy - (isPvp ? U * 100 : dS * 120); const EL = E.ELC[T.el]; P.burst(hx, hy, heavy ? 46 : 22, [EL[0], EL[1], EL[2], "#fff"], { sp: heavy ? 900 : 600, life: 0.55, g: 500, k: "spark", r: 4 }); P.add(hx, hy, { k: "ring", r: U * 16, life: 0.4, col: EL[1] });
       st.shake(heavy ? 18 : 9); st.hitStop(heavy ? 0.11 : 0.05); st.flash(heavy ? "rgba(255,255,255,1)" : rgba(EL[2], 1), heavy ? 0.45 : 0.22, 0.18); SND("slash"); SND("elem", T.el); if (heavy) SND("boom");
-      if (!isPvp && S.d.m !== "dead" && S.d.m !== "gone") S.d = { m: "hit", t, heavy }; if (isPvp && S.d.m !== "rdown") S.d = { m: "rhurt", t };
+      const midAtk = S.d.m === "atk" || S.d.m === "tele" || S.d.m === "rform"; /* quỷ đã vào thế tấn công thì không bị ngắt: hai bên cùng ăn đòn */ if (!midAtk) { if (!isPvp && S.d.m !== "dead" && S.d.m !== "gone") S.d = { m: "hit", t, heavy }; if (isPvp && S.d.m !== "rdown") S.d = { m: "rhurt", t }; } else st.flash("rgba(255,255,255,1)", 0.25, 0.12);
       S.chain++; S.arcs.push({ x: hx, y: hy, t, c: EL[1], r: U * (heavy ? 95 : 70), a0: -2.4 + (n || 0) * 1.3 + Math.random() * 0.4, w: heavy ? 1 : 0.7 }); };
     if (fm.m === "quick") { const k = fe / 0.62; if (k < 0.3) { pose = E.formPose(T.w, "dash", eo(k / 0.3), base); fx0 = lerp(home, reachX, ei(k / 0.3)); run = 1; } else if (k < 0.55) { pose = E.formPose(T.w, "cut", (k - 0.3) / 0.25, base); fx0 = reachX; if (!fm.hit) { fm.hit = 1; impact(false, 0); } } else if (k < 1) { pose = E.mixP(E.formPose(T.w, "hold", 1, base), base, ease((k - 0.55) / 0.45)); fx0 = lerp(reachX, home, ease((k - 0.55) / 0.45)); fy0 = -Math.sin(((k - 0.55) / 0.45) * PI) * U * 30; } else { S.f = { m: "idle", t }; done(fm); } }
     else if (fm.m === "form") { const O = fm.o || {}, kind = fm.kind, CI = fm.cut ? (O.chain ? 0.75 : 1.05) : 0, WU = O.chain ? 0.16 : 0.42, AP = O.near ? 0.12 : 0.24, NH = kind === "multi" || kind === "whirl" ? 5 : kind === "cross" ? 2 : kind === "ult" ? 4 : 1, HD = 0.16 * NH + 0.2, HOLD = O.last ? 0.9 : O.chain ? 0.2 : 0.45, RT = O.noRet ? 0 : 0.36;
@@ -1002,7 +1002,7 @@ const FAST = {
   co: { dur: 6, hp: 100, iv: 5.5, dmg: 5, qmax: 24, base: 10 },
   ha: { dur: 5, hp: 130, iv: 5.0, dmg: 6, qmax: 28, base: 12 },
   thuong: { dur: 4.5, hp: 170, iv: 4.2, dmg: 8, qmax: 32, base: 13 },
-  vuong: { dur: 4.5, hp: 245, iv: 4.0, dmg: 7, qmax: 40, base: 15 } };
+  vuong: { dur: 4.5, hp: 180, iv: 3.4, dmg: 10, qmax: 40, base: 17 } };
 const FRULE = [null,
   { n: "Gặm nhấm", d: "Quỷ tự hồi máu từ từ: chần chừ là công cốc." },
   { n: "Vồ xa", d: "Thỉnh thoảng quỷ vồ một đòn nặng gấp đôi." },
@@ -1014,15 +1014,18 @@ const FRULE = [null,
   { n: "Trăng máu", d: "Trả lời sai là quỷ hồi máu." },
   { n: "Song liêm", d: "Mỗi đòn của quỷ có thêm nhát liềm thứ hai." },
   { n: "Thập Thức", d: "3 pha: càng mất máu Quỷ Vương càng đánh nhanh, tráo đáp án và hồi máu khi bạn sai. Kết liễu bằng cả 10 thức." }];
-function fastQ() { const me = B; if (!me.qs.length) { const rows = me.test ? window.QBANK.slice(0, 5) : me.L === 0 && me.real ? lvRows(0) : (me.real && lvBank(me.L)) || window.QBANK; me.qs = shuf(mkQ(rows)); } return me.qs.pop(); }
+function fastRows() { const me = B; return me.test ? window.QBANK.slice(0, 5) : me.L === 0 && me.real ? lvRows(0) : (me.real && lvBank(me.L)) || window.QBANK; }
+function fastQ() { const me = B; if (!me.qs.length) me.qs = shuf(mkQ(fastRows())); return me.qs.pop(); }
 function fastHud() { const me = B; if (!me || !me.fast) return; const bh = $("bh"), bb = $("bbar"), ph = $("bph"); if (!bh || !bb) return;
   const pp = Math.max(0, me.php), dp = Math.max(0, me.dhp) / me.dmax * 100;
   bh.innerHTML = `<div class="fhp me"><i style="width:${pp}%"></i></div><b class="fhn">${Math.ceil(pp)}</b>`;
   bb.innerHTML = `<div class="fhp foe"><i style="width:${dp}%"></i></div><span>${Math.ceil(Math.max(0, me.dhp))}</span>`;
   ph.textContent = `Câu ${Math.min(me.used + 1, me.qmax)}/${me.qmax}${FRULE[me.L] ? " · " + FRULE[me.L].n : ""}${me.tier === "vuong" ? " · pha " + me.vph + "/3" : ""}${me.streak >= 2 ? " · chuỗi " + me.streak : ""}`; }
 async function fastRun() {
-  const me = B, st = me.st, L = me.L, F = FAST[me.tier], alive = () => B === me && S.ph === "boss" && !me.over, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  Object.assign(me, { fast: true, php: 100, dhp: F.hp, dmax: F.hp, streak: 0, qmax: me.test ? 12 : F.qmax, vph: 1, crack: 0, used: 0 });
+  const me = B, st = me.st, L = me.L, F = Object.assign({}, FAST[me.tier], { dmg: 4 + 0.6 * L, iv: me.tier === "vuong" ? 3.4 : Math.max(2.6, 4.4 - 0.12 * L) }), alive = () => B === me && S.ph === "boss" && !me.over, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* không lặp câu trong một trận: số câu tối đa = số câu của bộ đề; bộ đề ít câu thì máu quỷ giảm theo */
+  me.qs = shuf(mkQ(fastRows())); const bankN = me.qs.length, qmax = Math.min(F.qmax, bankN), hp0 = Math.round(F.hp * Math.min(1, qmax / F.qmax));
+  Object.assign(me, { fast: true, php: 100, dhp: hp0, dmax: hp0, streak: 0, qmax, vph: 1, crack: 0, used: 0 });
   /* kiếm thức đã mở: cấp L mở tới thức L (Quỷ Vương: đủ 10 thức) */
   const OWN = Array.from({ length: me.tier === "vuong" ? 10 : Math.min(10, L + 1) }, (_, i) => i), heavy = OWN[OWN.length - 1];
   /* đúng liên tiếp: mỗi câu tung thức kế tiếp; hết thức đã mở thì bồi thêm thế chém; đi đủ một vòng (từ 3 thức) thì liên thức cả chuỗi */
@@ -1034,7 +1037,7 @@ async function fastRun() {
   st.intro = null;
   const hurtDemon = (d) => { me.dhp = Math.max(0, me.dhp - d); me.bar = me.prog = Math.round(100 * (1 - me.dhp / me.dmax)); st.say("-" + d, "#ffd86a"); fastHud(); };
   const healDemon = (d) => { if (me.dhp <= 0) return; me.dhp = Math.min(me.dmax, me.dhp + d); st.say("+" + d, "#7dff9a"); fastHud(); };
-  const hurtMe = (d) => { if (!alive()) return; me.php = Math.max(0, me.php - d); fastHud(); if (me.php <= 0) finish(false, "Hết máu"); };
+  const hurtMe = (d) => { if (!alive() || done) return; me.php = Math.max(0, me.php - d); st.say("-" + d, "#ff5a60"); fastHud(); if (me.php <= 0) finish(false, "Hết máu"); };
   let done = false; const finish = (win, why) => { if (done || !alive()) return; done = true; me.cur && (me.cur.open = false);
     if (win) { st.cin = true; const fin = () => { st.die(() => {}); setTimeout(() => bossEnd(true, why), 1500); };
       const fl = me.tier === "vuong" ? OWN : OWN.slice(-Math.min(3, OWN.length)); if (fl.length > 1) st.combo(fl, () => {}, fin); else st.playForm(heavy, true, () => {}, fin); setTimeout(() => !me.over && fin(), 2500 + 1100 * fl.length); }
@@ -1044,9 +1047,9 @@ async function fastRun() {
   /* hai bên lao vào chém nhau liên tục: lúc rảnh kiếm sĩ tự chém thường (sát thương nhỏ) */
   me.busy = 0; (async () => { while (alive() && !done) { await sleep(1500 + Math.random() * 600); if (!alive() || done) return; if (performance.now() > me.busy && me.dhp > 2) { st.quick(() => {}); me.busy = performance.now() + 700; setTimeout(() => { if (alive() && !done) { me.dhp = Math.max(1, me.dhp - 1); fastHud(); } }, 300); } } })();
   /* quỷ tự ra đòn theo nhịp */
-  (async () => { while (alive() && !done) { const vk = me.tier === "vuong" ? [1, 0.8, 0.62][me.vph - 1] : 1, rage = me.dhp < me.dmax * 0.4 && me.tier !== "co" ? 0.85 : 1;
-      await sleep(F.iv * 1000 * vk * rage * (0.8 + Math.random() * 0.4)); if (!alive() || done) return;
-      const big = ruleOn(2) && Math.random() < 0.3, twin = ruleOn(9) || (me.tier === "vuong" && me.vph === 3);
+  (async () => { while (alive() && !done) { const vk = me.tier === "vuong" ? [1, 0.9, 0.8][me.vph - 1] : 1, rage = me.dhp < me.dmax * 0.4 && me.tier !== "co" ? 0.85 : 1;
+      await sleep(F.iv * 1000 * vk * rage * (0.7 + Math.random() * 0.4)); if (!alive() || done) return;
+      const big = ruleOn(2) && Math.random() < 0.3, twin = ruleOn(9) || (me.tier === "vuong" && me.vph === 3) || (me.tier === "thuong" && Math.random() < 0.3) || (me.tier === "ha" && Math.random() < 0.15);
       st.tele(); if (big) st.say("VỒ!", "#ff5a60", { big: 1 }); await sleep(450); if (!alive() || done) return;
       st.attack(false, () => {}); setTimeout(() => hurtMe(Math.round(F.dmg * (big ? 2 : 1))), 420);
       if (twin) { await sleep(700); if (!alive() || done) return; st.attack(false, () => {}); setTimeout(() => hurtMe(Math.round(F.dmg * 0.6)), 420); } } })();
@@ -1581,7 +1584,7 @@ function next() { if (S.ph === "lvintro") return go("battle"); if (S.ph === "bat
   if (S.ph === "lvend") { if (S.L >= QPL.length - 1) return go("end"); S.L++; return go("lvintro"); } }
 const IMG = (window.HS || []).map((src) => { const i = new Image(); i.src = src; return i; });
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a; A.c();
-  if (a === "start" || a === "map") { if (PLAYER) go("map"); } else if (a === "lvgo") playLevel(Number(b.dataset.l)); else if (a === "bbac") { setBac(Number(b.dataset.l)); vBoard(); } else if (a === "test") { bossStart(0, false); B.test = true; } else if (a === "quit") { if (b.dataset.arm) toTitle(); else { b.dataset.arm = "1"; b.textContent = "Bấm lần nữa để thoát"; setTimeout(() => { if (b.dataset.arm) { b.dataset.arm = ""; b.textContent = "Thoát"; } }, 3000); } } else if (a === "home") toTitle(); else if (a === "board") go("board"); else if (a === "reload") vBoard(); else if (a === "pickname") { $("nm").value = b.dataset.n; tryLogin(b.dataset.n); } else if (a === "roster") rosterEditor(); else if (a === "saveroster") { const r = {}; TEAMS.forEach((t) => (r[t.k] = $("rt-" + t.k).value.split("\n").map((x) => x.trim()).filter(Boolean))); ROSTER = r; try { localStorage.setItem("tq-roster3", JSON.stringify(r)); } catch (e) {} vTitle(); } else if (a === "next") next(); else if (a === "ans") answer(ME, Number(b.dataset.c)); else if (a === "restart") { setup(S.test); go("lvintro"); }
+  if (a === "start" || a === "map") { if (PLAYER) go("map"); } else if (a === "lvgo") playLevel(Number(b.dataset.l)); else if (a === "bbac") { setBac(Number(b.dataset.l)); vBoard(); } else if (a === "test") { bossStart(0, false, true); } else if (a === "quit") { if (b.dataset.arm) toTitle(); else { b.dataset.arm = "1"; b.textContent = "Bấm lần nữa để thoát"; setTimeout(() => { if (b.dataset.arm) { b.dataset.arm = ""; b.textContent = "Thoát"; } }, 3000); } } else if (a === "home") toTitle(); else if (a === "board") go("board"); else if (a === "reload") vBoard(); else if (a === "pickname") { $("nm").value = b.dataset.n; tryLogin(b.dataset.n); } else if (a === "roster") rosterEditor(); else if (a === "saveroster") { const r = {}; TEAMS.forEach((t) => (r[t.k] = $("rt-" + t.k).value.split("\n").map((x) => x.trim()).filter(Boolean))); ROSTER = r; try { localStorage.setItem("tq-roster3", JSON.stringify(r)); } catch (e) {} vTitle(); } else if (a === "next") next(); else if (a === "ans") answer(ME, Number(b.dataset.c)); else if (a === "restart") { bossStart(0, false, true); }
   else if (a === "hold") { held = !held; b.textContent = held ? "▶ Chạy tiếp" : "⏸ Dừng để giảng"; if (!held) { clearTimeout(autoT); autoT = setTimeout(doneRev.step, 1000); } doneRev.lab?.(); }
   else if (a === "snd") { A.on = !A.on; b.textContent = "Âm thanh: " + (A.on ? "bật" : "tắt"); if (A.on) M.scene(S.ph); else M.stop(); } else if (a === "mus") { M.on = !M.on; b.textContent = "Nhạc: " + (M.on ? "bật" : "tắt"); if (M.on) { A.c(); M.scene(S.ph === "reel" ? "form" : S.ph); } else M.stop(); } else if (a === "fs") { const d = document.documentElement; document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen?.().catch(() => {}); } });
 /* chạm vào cảnh giới thiệu / giao chiến để đi tiếp (thay phím Space trên điện thoại) */
@@ -1655,7 +1658,7 @@ function bossRain(n, label, o = {}) { return new Promise((res) => { const ln = i
     c.finish = () => { if (!c.open) return; c.open = false; $("bq").querySelector(".rainx")?.classList.add("stop"); document.querySelectorAll("#bq .rn").forEach((b, i) => { b.disabled = true; if (!tiles[i].tap) b.classList.add(tiles[i].ok ? "miss" : "dim"); }); const net = Math.max(0, hit - bad);
       B.used += o.cost || 3; B.okN += hit; B.noN += bad; const w = $("bwhy"); if (w) w.innerHTML = `<b class="${net ? "g" : "r"}">Bắt đúng ${hit}/${tot}, chạm sai ${bad}</b> → điểm mưa ${net}`; res({ hit, bad, tot, net }); };
     $("bq").querySelector(".rainx").scrollIntoView({ block: "end", behavior: "smooth" }); }); }
-function bossStart(L, real) { if (!ME) ME = "viem"; const tier = TIER(L); B = { real: !!real, L, tier, st: makeStage(L), hearts: 3, bar: 0, phase: 1, round: 0, forms: 0, seals: 0, used: 0, okN: 0, noN: 0, max: 36, qs: [], pat: tier === "co" ? (L === 2 ? "NNNANNNNANNNNNANNNNN" : "N".repeat(20)) : "", t0: performance.now() }; go("boss"); }
+function bossStart(L, real, test) { if (!ME) ME = "viem"; const tier = TIER(L); B = { real: !!real, test: !!test, L, tier, st: makeStage(L), hearts: 3, bar: 0, phase: 1, round: 0, forms: 0, seals: 0, used: 0, okN: 0, noN: 0, max: 36, qs: [], pat: tier === "co" ? (L === 2 ? "NNNANNNNANNNNNANNNNN" : "N".repeat(20)) : "", t0: performance.now() }; go("boss"); }
 function bossQ() { if (!B.qs.length) B.qs = shuf(mkQ((B.real && lvBank(B.L)) || window.QBANK)); return B.qs.pop(); }
 function bossEnd(win, why) { const me = B, D = DEMONS[B.L]; if (!me || S.ph !== "boss") return; me.over = true; try { if (win) { me.st.say("K.O.", "#ff4a55", { big: 1 }); me.st.win(); } else me.st.down(); } catch (e) {} const sec = Math.round((performance.now() - me.t0) / 1000);
   $("bq").innerHTML = `<div class="bend ${win ? "w" : "l"}"><small>${TIERN[me.tier]} · cấp ${me.L + 1}</small><h1>${win ? "Đã trảm " + esc(D.n) : "Gục ngã trước " + esc(D.n)}</h1><p>${esc(why)} · đúng ${me.okN}, sai ${me.noN} · ${me.fast ? "còn " + Math.ceil(Math.max(0, me.php)) + " máu" : "còn " + me.hearts + " mạng"} · ${mmss(sec * 1000)}</p><p class="muted" id="bsave"></p><div class="mcb">${me.real ? `<button class="go" data-a="map" type="button">Bản đồ săn quỷ ▸</button><button class="go alt" data-a="lvgo" data-l="${me.L}" type="button">Đấu lại</button><button class="go alt" data-a="board" type="button">Bảng xếp hạng</button>` : `<button class="go" data-a="bossgo" data-l="${me.L}" type="button">Đấu lại</button><button class="go alt" data-a="dojo" type="button">Chọn quỷ khác</button><button class="go alt" data-a="home" type="button">Về màn hình chính</button>`}</div></div>`;
@@ -1994,8 +1997,8 @@ go(ADMIN ? "admin" : "title");
     P.lobby.track(Object.assign(myInfo(), { L, st: "fight" }));
     if (!o.bot) { P.room = chan("pvp-" + o.room, onRoom); P.room.send({ t: "hi" }); }
     P.st = makeStage(L, { team: ME, rival: TK[o.opp.team] ? o.opp.team : "rival" }); P.st.intro = null;
-    const T = TK[ME], R = TK[o.opp.team] || { n: "Kiếm sĩ", c: "#ccc", kj: "" };
-    app.innerHTML = `<div class="bs bsx t-co"><div class="bst"><canvas id="bcv"></canvas><div class="pvhp"><span class="nm" style="color:${T.c}">${esc(PLAYER || "Bạn")}<small>${T.kj} ${esc(T.n)}</small></span><div class="hpb"><i id="hp0" style="width:100%"></i></div><span class="clk" id="pclk">3</span><div class="hpb r"><i id="hp1" style="width:100%"></i></div><span class="nm" style="color:${R.c};text-align:right">${esc(o.opp.name)}<small>${R.kj} ${esc(R.n)}</small></span></div></div><div class="bq" id="bq"><p class="srch" style="text-align:center;margin:8px 0">Đối thủ: ${esc(o.opp.name)}</p></div></div>`;
+    const T = TK[ME], same = o.opp.team === ME, R0 = TK[o.opp.team] || { n: "Kiếm sĩ", c: "#ccc", kj: "" }, R = same ? Object.assign({}, R0, { c: "#e8e8f0", n: R0.n + " · áo bạc" }) : R0;
+    app.innerHTML = `<div class="bs bsx t-co"><div class="bst"><canvas id="bcv"></canvas><div class="pvhp"><span class="nm" style="color:${T.c}">${esc(PLAYER || "Bạn")}<small>${T.kj} ${esc(T.n)}</small></span><div class="hpb"><i id="hp0" style="width:100%;background:${T.c}"></i></div><span class="clk" id="pclk">3</span><div class="hpb r"><i id="hp1" style="width:100%;background:${R.c}"></i></div><span class="nm" style="color:${R.c};text-align:right">${esc(o.opp.name)}<small>${R.kj} ${esc(R.n)}</small></span></div></div><div class="bq" id="bq"><p class="srch" style="text-align:center;margin:8px 0">Đối thủ: ${esc(o.opp.name)}</p></div></div>`;
     try { M.scene("boss"); A.taiko(0); A.taiko(0.4); } catch (e) {}
     (function f() { const cv = $("bcv"); if (!cv || !P || S.ph !== "pvp") return; P.st.draw(cv); const c = P.cur; if (c && c.open) { const rem = c.dl - performance.now(), tm = $("btm"); if (tm) { tm.style.width = Math.max(0, (rem / (QT * 1000)) * 100) + "%"; tm.classList.toggle("hot", rem < QT * 300); } if (rem <= 0) myAnswer(-1); } if (P.t0 && P.state === "fight") { const el = $("pclk"); if (el) el.textContent = ((performance.now() - P.t0) / 1000).toFixed(1); } RAF = requestAnimationFrame(f); })();
     let n = 3; const ck = () => { if (!P) return; const el = $("pclk"); if (el) el.textContent = n > 0 ? n : "ĐẤU!"; P.st.say(n > 0 ? String(n) : "ĐẤU!", "#ffd86a", { big: 1 }); try { A.tone(n > 0 ? 440 : 880, 0.2, "square", 0.05); } catch (e) {} if (n-- > 0) setTimeout(ck, 800); else setTimeout(() => { if (!P) return; P.t0 = performance.now(); nextQ(); if (P.bot) botLoop(); }, 500); };
