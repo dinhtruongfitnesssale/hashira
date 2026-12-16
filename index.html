@@ -383,8 +383,14 @@ html,body{overscroll-behavior:none}
 .lve:has(#lbbox)>#lbnote{font-size:11px;margin:0}.lve:has(#lbbox)>.mcb .go{padding:6px 12px;font-size:13px;min-height:34px}
 #app>header #hm #hinst,#app>header #hm #hvib{display:inline-flex!important}
 /* đấu PT */
-.pvp{padding:8px 14px;gap:8px}.pvp h1{font-size:20px}.pvp>p{font-size:12px;margin:0;max-width:none;line-height:1.3}
+.pvp{padding:6px 14px;gap:6px}.pvp h1{font-size:18px}.pvp>p:first-of-type,.pvp>.tag{display:none}.pvp .mcb .go{padding:7px 14px;font-size:14px;min-height:38px}#pvpl{grid-template-columns:1fr 1fr;width:100%}#pvpl>small{grid-column:1/-1}.pvpr{min-height:44px;padding:6px 10px}.pvp>p{font-size:12px;margin:0;max-width:none;line-height:1.3}
 .pvp .pvlv{flex-wrap:nowrap;overflow-x:auto;max-width:100%;justify-content:flex-start;padding-bottom:2px}.pvp .pvlv button{flex:none;padding:8px 12px;font-size:13.5px}
+/* điện thoại hẹp (iPhone): vẫn dùng bố cục phủ, cả trận gói trong một màn, không phải cuộn */
+.bsx{display:block!important;min-height:0!important;height:calc(100dvh - 30px);overflow:hidden}
+.bsx .bst{position:absolute!important;inset:0;height:auto!important;flex:none;aspect-ratio:auto!important}
+.bsx .bq{position:absolute!important;left:50%;transform:translateX(-50%)!important;border-radius:14px;border-width:1px;overflow:auto}
+.pvhp{position:absolute!important;background:linear-gradient(#0000,#000c)!important}
+.bsx .bend{display:flex;flex-direction:column;align-items:center;gap:4px}.bsx .bend .mcb{flex-wrap:wrap;justify-content:center;gap:6px}.bsx .bend .go{padding:8px 14px;font-size:14px;min-height:40px}.bsx .bend .rl,.bsx .bend ul{display:none}.nbr{margin:2px auto}.nbr li{padding:3px 10px;font-size:12.5px}
 /* trong trận: nút đáp án đủ cao cho ngón tay */
 .bsx .bq{max-height:62%}.bsx .bops .op{min-height:46px;padding:6px 9px;font-size:13.5px}
 .bsx .bq>h2,.bsx .bq.short>h2{font-size:15.5px}
@@ -405,6 +411,12 @@ html,body{overscroll-behavior:none}
 #hinst{display:none}
 .nbr{list-style:none;margin:6px auto 4px;padding:0;display:grid;gap:4px;width:min(520px,100%);text-align:left}.nbr li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.05);font:800 13.5px var(--f,Nunito)}.nbr li b{color:#ffd86a}.nbr li em{font-style:normal;color:#b9a8a5;font-weight:700;font-size:12px}.nbr li.me{background:rgba(255,216,106,.16);outline:1px solid rgba(255,216,106,.6)}
 #hvib{display:none}
+html.tqf,html.tqf *{touch-action:none}
+html.tqf .dj,html.tqf .trt,html.tqf .pvlv,html.tqf .adt{scroll-snap-type:none!important;scroll-behavior:auto!important}
+.pvpr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--c,#888);border-radius:10px;padding:8px 12px;min-height:48px;color:#fff;font-family:var(--f);cursor:pointer}
+.pvpr b{font-size:15px;grid-column:1}.pvpr span{font-size:12px;color:#b9a8a5;grid-column:1}.pvpr em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:900;font-size:13px;color:#ffd86a}
+.pvpr:not(:disabled):hover,.pvpr:not(:disabled):active{background:rgba(255,216,106,.12);border-color:rgba(255,216,106,.6)}.pvpr:disabled{opacity:.5;cursor:default}.pvpr:disabled em{color:#9a8a88}
+#pvpl{display:grid;gap:6px;width:min(560px,100%)}.pvask{border:1px solid #ffd86a;background:rgba(255,216,106,.1);border-radius:12px;padding:10px 14px;display:grid;gap:8px;justify-items:center}.pvask b{font-size:16px;color:#ffd86a}
 
 html.shell,html.shell body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;position:fixed;inset:0}html.shell body>*:not(#tqframe):not(#tqload){display:none!important}#tqload{position:fixed;inset:0;z-index:99998;background:#0b0607;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-family:Nunito,system-ui,sans-serif}#tqload b{font:900 64px/1 serif;color:#f15b5c;text-shadow:0 0 30px rgba(241,91,92,.6)}#tqload span{font-weight:800;letter-spacing:3px;font-size:13px;color:#d9c8c4}#tqload i{width:180px;height:5px;border-radius:5px;background:#2a1418;overflow:hidden;position:relative}#tqload s{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:#f15b5c;transition:width .25s}#tqload u{text-decoration:none;color:#ffd86a}#tqload button{margin-top:6px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:9px 20px;font:800 14px Nunito,system-ui,sans-serif}@media (pointer:coarse){*{-webkit-tap-highlight-color:transparent}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}input,textarea{-webkit-user-select:text;user-select:text}}html.lowfx .bsx canvas{filter:none!important}#tqframe{position:fixed;top:0;left:0;border:0;transform-origin:top left;background:#000}
 </style></head>
@@ -889,7 +901,7 @@ E.stage = function (cfg) {
   st.combo = (list, onHit, onDone, label) => { st.cin = true; S.hits = 0; let j = 0; st.say(label || (list.length > 1 ? "LIÊN THỨC ×" + list.length : "LIÊN THỨC"), T.c, { big: 1 }); const nx = () => { if (j >= list.length) { st.cin = false; st.zoom = 1; onDone && onDone(); return; } const e = list[j], i = typeof e === "object" ? e.i : e, last = j === list.length - 1; j++; st.zoom = 1.08 + 0.05 * Math.min(j, 6); st.playForm(i, j === 1, () => onHit && onHit(j - 1), nx, { chain: true, near: j > 1, noRet: !last, last, kind: typeof e === "object" ? e.kind : undefined }); }; nx(); };
   st.quick = (onDone, o) => { S.f = { m: "quick", t: S.clock, onDone, hit: 0, parry: !!(o && o.parry) }; };
   st.tele = () => { S.d = { m: "tele", t: S.clock }; SND("growl"); };
-  st.attack = (dodge, onDone) => { st.stun = false; S.d = { m: "atk", t: S.clock, dodge, onDone, hit: 0 }; };
+  st.attack = (dodge, onDone, onHit) => { st.stun = false; S.d = { m: "atk", t: S.clock, dodge, onDone, onHit, hit: 0 }; };
   st.transform = (onDone) => { S.d = { m: "tf", t: S.clock, onDone, s: {} }; };
   st.die = (onDone) => { S.d = { m: "dead", t: S.clock, onDone, s: {} }; };
   st.cine = (key, dur, a, b, onDone) => { const k = String(key || ""); const type = /_c\d\d_3$/.test(k) ? "fin" : /_c\d\d_1$/.test(k) ? "clash" : "ult"; st.cn = { type, t: S.clock, dur, a, b, onDone }; SND("boom"); SND("taiko", 0); };
@@ -911,7 +923,7 @@ E.stage = function (cfg) {
     const r = cv.getBoundingClientRect(), dpr = Math.min((window.TQ_Q && window.TQ_Q.d) || 1.5, window.devicePixelRatio || 1), cap = 1700 / Math.max(r.width, 1), sc = Math.min(dpr, Math.max(0.6, cap));
     const W = Math.max(2, Math.round(r.width * sc)), H = Math.max(2, Math.round(r.height * sc)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const g = cv.getContext("2d"), tn = now(); let dt = Math.min(0.05, tn - S.tPrev); S.tPrev = tn; if (S.hs && tn < S.hs) dt *= 0.12; S.real = (S.real || 0) + Math.min(0.05, tn - (S.tR || tn)); S.tR = tn; S.clock += dt * (S.slow || 1); const t = S.clock;
-    const ov = st.overlay ?? (r.width >= 760), gy = H * (ov ? 0.72 : 0.9), unit = ((H * (ov ? 0.42 : 0.38)) / 190) * (tier === "vuong" ? 0.8 : tier === "thuong" ? 0.92 : 1), U = unit; layers(W, H, gy); S.view = { W, H, gy, U };
+    const short = r.height <= 520 && r.width > r.height, ov = st.overlay ?? (r.width >= 760 || short), gy = H * (ov ? (short ? 0.6 : 0.72) : 0.9), unit = ((H * (ov ? (short ? 0.4 : 0.42) : 0.38)) / 190) * (tier === "vuong" ? 0.8 : tier === "thuong" ? 0.92 : 1), U = unit; layers(W, H, gy); S.view = { W, H, gy, U };
     const home = W * (ov ? 0.34 : 0.28), foeX = W * (ov ? 0.66 : 0.72), SCN0 = SCN[Math.min(S.L, SCN.length - 1)];
     const dS = U * TSC * (st.p2 ? 1.12 : 1);
     /* ---------- tính trạng thái kiếm sĩ ---------- */
@@ -954,7 +966,7 @@ E.stage = function (cfg) {
       if (st.stun) dp = E.mixP(dp, E.DPOSE.stun, 0.85);
       if (dm.m === "tele") { const k = Math.min(1, de / 0.4); dp = E.mixP(dp, E.DPOSE.tele, ease(k)); dglow = 0.5 + 0.3 * Math.sin(de * 20); dopen = 0.6; }
       else if (dm.m === "atk") { const WU = 0.32, LG = 0.2, BK = 0.48, rx = home + U * 60; if (de < WU) { dp = E.mixP(E.DPOSE.tele, E.DPOSE.atkA, ease(de / WU)); dglow = 0.5; dopen = 0.8; }
-        else if (de < WU + LG) { const k = (de - WU) / LG; dp = E.mixP(E.DPOSE.atkA, E.DPOSE.atkB, eo(k)); dx0 = lerp(foeX, rx + dS * 40, ei(k)); dopen = 1; if (k > 0.55 && !dm.hit) { dm.hit = 1; if (dm.dodge) { S.f = { m: "dodge", t }; st.say("NÉ!", "#8ff0ff"); SND("noise", 0.25, 800, 3000, 0.2, "bandpass"); P.burst(home, gy - U * 100, 18, ["#8ff0ff", "#fff"], { sp: 400, life: 0.4, g: 0, k: "spark" }); } else { S.f = { m: "hurt", t }; S.eL = { col: "#ff3040", t, d: 0.45, x: home + U * 40, y: gy - U * 100, a: 0.9 }; S.zp = { t, a: 0.05 }; S.chain = 0; st.say("TRÚNG ĐÒN", "#ff5a60"); SND("hurt"); st.shake(22); st.hitStop(0.1); st.flash("rgba(200,10,25,1)", 0.55, 0.3); P.burst(home, gy - U * 110, 50, ["#b0101c", "#ff4a55", "#fff"], { sp: 700, life: 0.6, g: 900 }); }
+        else if (de < WU + LG) { const k = (de - WU) / LG; dp = E.mixP(E.DPOSE.atkA, E.DPOSE.atkB, eo(k)); dx0 = lerp(foeX, rx + dS * 40, ei(k)); dopen = 1; if (k > 0.55 && !dm.hit) { dm.hit = 1; if (dm.dodge) { S.f = { m: "dodge", t }; st.say("NÉ!", "#8ff0ff"); SND("noise", 0.25, 800, 3000, 0.2, "bandpass"); P.burst(home, gy - U * 100, 18, ["#8ff0ff", "#fff"], { sp: 400, life: 0.4, g: 0, k: "spark" }); } else { S.f = { m: "hurt", t }; S.eL = { col: "#ff3040", t, d: 0.45, x: home + U * 40, y: gy - U * 100, a: 0.9 }; S.zp = { t, a: 0.05 }; S.chain = 0; st.say("TRÚNG ĐÒN", "#ff5a60"); SND("hurt"); st.shake(22); st.hitStop(0.1); st.flash("rgba(200,10,25,1)", 0.55, 0.3); P.burst(home, gy - U * 110, 50, ["#b0101c", "#ff4a55", "#fff"], { sp: 700, life: 0.6, g: 900 }); if (dm.onHit) { const f = dm.onHit; dm.onHit = null; f(); } }
               S.arcs.push({ x: home + U * 20, y: gy - U * 110, t, c: "#ff2a3a", r: U * 90, a0: -0.9, w: 1, rev: 1 }); } }
         else if (de < WU + LG + BK) { const k = (de - WU - LG) / BK; dp = E.mixP(E.DPOSE.atkB, E.DPOSE.idle, ease(k)); dx0 = lerp(rx + dS * 40, foeX, ease(k)); }
         else { S.d = { m: "idle", t }; done(dm); } }
@@ -1218,16 +1230,19 @@ async function fastRun() {
   /* kiếm thức đã mở: cấp L mở tới thức L (Quỷ Vương: đủ 10 thức) */
   const OWN = Array.from({ length: me.tier === "vuong" ? 10 : Math.min(10, L + 1) }, (_, i) => i), heavy = OWN[OWN.length - 1];
   /* đúng liên tiếp: mỗi câu tung thức kế tiếp; hết thức đã mở thì bồi thêm thế chém; đi đủ một vòng (từ 3 thức) thì liên thức cả chuỗi */
-  const strike = (n) => { const len = OWN.length, fi = OWN[(n - 1) % len], extra = Math.min(3, Math.floor((n - 1) / len)), full = len >= 3 && n % len === 0;
-    if (full) { const list = OWN.slice(-Math.min(len, 6)); me.busy = performance.now() + 1000 * list.length + 500; st.combo(list, () => {}, () => {}, "LIÊN THỨC " + list.length + " THỨC"); setTimeout(() => { st.cin = false; }, 900 * list.length + 600); return { mul: 1 + 0.15 * list.length, delay: 650 }; }
-    const EX = ["thrust", "up", "down", "spin", "cross", "wave", "multi", "whirl"]; let k = extra; const boi = () => { if (k-- > 0 && alive() && !done) st.playForm(fi, false, () => {}, boi, { kind: EX[(n + k) % EX.length], near: true }); };
-    me.busy = performance.now() + 900 * (1 + extra); st.playForm(fi, false, () => {}, boi, extra ? { kind: EX[n % EX.length] } : {});
-    return { mul: 1 + extra * 0.12, delay: 320 }; };
+  const strike = (n, hit) => { const len = OWN.length, fi = OWN[(n - 1) % len], extra = Math.min(3, Math.floor((n - 1) / len)), full = len >= 3 && n % len === 0;
+    if (full) { const list = OWN.slice(-Math.min(len, 6)); me.busy = performance.now() + 1000 * list.length + 500; st.combo(list, hit, () => {}, "LIÊN THỨC " + list.length + " THỨC"); setTimeout(() => { st.cin = false; }, 900 * list.length + 600); return { mul: 1 + 0.15 * list.length, parts: list.length, fb: 1000 * list.length + 700 }; }
+    const EX = ["thrust", "up", "down", "spin", "cross", "wave", "multi", "whirl"]; let k = extra; const boi = () => { if (k-- > 0 && alive() && !done) st.playForm(fi, false, hit, boi, { kind: EX[(n + k) % EX.length], near: true }); };
+    me.busy = performance.now() + 900 * (1 + extra); st.playForm(fi, false, hit, boi, extra ? { kind: EX[n % EX.length] } : {});
+    return { mul: 1 + extra * 0.12, parts: 1 + extra, fb: 1000 * (1 + extra) + 500 }; };
   /* câu tuyệt kỹ trả lời đúng: tung liên thức các thức cao nhất đã mở */
-  const bigStrike = () => { const list = OWN.slice(-Math.min(OWN.length, 3 + Math.min(3, Math.floor(me.streak / 3)))); if (list.length < 2) { st.playForm(heavy, false, () => {}, () => {}); me.busy = performance.now() + 1100; st.say("TUYỆT KỸ", TK[ME].c, { big: 1 }); return { mul: 1, delay: 360 }; } me.busy = performance.now() + 1000 * list.length + 500; st.combo(list, () => {}, () => {}, "TUYỆT KỸ · " + list.length + " THỨC"); setTimeout(() => { st.cin = false; }, 900 * list.length + 600); return { mul: 1 + 0.08 * list.length, delay: 650 }; };
+  const bigStrike = (hit) => { const list = OWN.slice(-Math.min(OWN.length, 3 + Math.min(3, Math.floor(me.streak / 3)))); if (list.length < 2) { st.playForm(heavy, false, hit, () => {}); me.busy = performance.now() + 1100; st.say("TUYỆT KỸ", TK[ME].c, { big: 1 }); return { mul: 1, parts: 1, fb: 1500 }; } me.busy = performance.now() + 1000 * list.length + 500; st.combo(list, hit, () => {}, "TUYỆT KỸ · " + list.length + " THỨC"); setTimeout(() => { st.cin = false; }, 900 * list.length + 600); return { mul: 1 + 0.08 * list.length, parts: list.length, fb: 1000 * list.length + 700 }; };
   st.intro = null;
   const hurtDemon = (d) => { me.dhp = Math.max(0, me.dhp - d); me.bar = me.prog = Math.round(100 * (1 - me.dhp / me.dmax)); st.say("-" + d, "#ffd86a"); fastHud(); };
   const healDemon = (d) => { if (me.dhp <= 0) return; me.dhp = Math.min(me.dmax, me.dhp + d); st.say("+" + d, "#7dff9a"); fastHud(); };
+  /* máu chỉ tụt đúng lúc đòn chạm; nếu vì lý do nào đó đòn không tới thì trừ bù sau một nhịp để không mất sát thương */
+  const lander = (fb) => { const L0 = { total: 0, parts: 1, n: 0, got: 0, fn: null }; const hit = () => { if (L0.n >= L0.parts) return; L0.n++; const d = L0.n >= L0.parts ? L0.total - L0.got : Math.round(L0.total / L0.parts); L0.got += d; if (d > 0 && L0.fn) L0.fn(d); }; L0.hit = hit; L0.arm = (ms) => setTimeout(() => { while (L0.n < L0.parts) hit(); }, ms || fb); return L0; };
+  const demonHit = (d, fb) => { let used = false; const go = () => { if (used) return; used = true; hurtMe(d); }; setTimeout(go, fb || 1100); return go; };
   const hurtMe = (d) => { if (!alive() || done) return; me.php = Math.max(0, me.php - d); st.say("-" + d, "#ff5a60"); fastHud(); if (me.php <= 0) finish(false, "Hết máu"); };
   let done = false; const finish = (win, why) => { if (done || !alive()) return; done = true; me.cur && (me.cur.open = false);
     if (win) { st.cin = true; const fin = () => { st.die(() => {}); setTimeout(() => bossEnd(true, why), 1500); };
@@ -1242,8 +1257,8 @@ async function fastRun() {
       await sleep(F.iv * 1000 * vk * rage * (me.qscale || 1) * (0.7 + Math.random() * 0.4)); if (!alive() || done) return;
       const big = ruleOn(2) && Math.random() < 0.3, twin = ruleOn(9) || (me.tier === "vuong" && me.vph === 3) || (me.tier === "thuong" && Math.random() < 0.3) || (me.tier === "ha" && Math.random() < 0.15);
       st.tele(); if (big) st.say("VỒ!", "#ff5a60", { big: 1 }); await sleep(450); if (!alive() || done) return;
-      st.attack(false, () => {}); setTimeout(() => hurtMe(Math.round(F.dmg * (big ? 2 : 1))), 420);
-      if (twin) { await sleep(700); if (!alive() || done) return; st.attack(false, () => {}); setTimeout(() => hurtMe(Math.round(F.dmg * 0.5)), 420); } } })();
+      st.attack(false, () => {}, demonHit(Math.round(F.dmg * (big ? 2 : 1))));
+      if (twin) { await sleep(700); if (!alive() || done) return; st.attack(false, () => {}, demonHit(Math.round(F.dmg * 0.5))); } } })();
   /* Gặm nhấm: quỷ hồi máu từ từ */
   if (ruleOn(1)) (async () => { while (alive() && !done) { await sleep(2500); if (alive() && !done && me.dhp < me.dmax) healDemon(2); } })();
   /* người chơi trả lời liên tục */
@@ -1255,10 +1270,10 @@ async function fastRun() {
     if (!alive() || done) break;
     if (r.ok) { me.streak++; let d = Math.round(F.base * (q.short ? (me.tier === "ha" ? 0.44 : 0.5) : 1.5) * (0.55 + 0.45 * r.sp) * (1 + Math.min(5, me.streak - 1) * 0.06));
       if (ruleOn(4)) { me.crack++; if (me.crack % 2) { d = Math.ceil(d / 2); st.say("NỨT GIÁP", "#d9d2c8"); } }
-      const sk = q.short ? strike(me.streak) : bigStrike(); d = Math.round(d * sk.mul);
-      setTimeout(() => { if (!alive() || done) return; hurtDemon(d); if (me.dhp <= 0) finish(true, "Kết liễu " + DEMONS[L].n); }, sk.delay); }
+      const LD = lander(1500); LD.fn = (x) => { if (!alive() || done) return; hurtDemon(x); if (me.dhp <= 0) finish(true, "Kết liễu " + DEMONS[L].n); };
+      const sk = q.short ? strike(me.streak, LD.hit) : bigStrike(LD.hit); LD.total = Math.round(d * sk.mul); LD.parts = sk.parts || 1; LD.arm(sk.fb); }
     else { me.streak = 0; me.crack = 0; if (ruleOn(8) || (me.tier === "vuong" && me.vph === 3)) healDemon(5);
-      st.tele(); setTimeout(() => { if (!alive() || done) return; st.attack(false, () => {}); setTimeout(() => hurtMe(Math.round(F.dmg * (q.short ? 0.5 : 0.8))), 420); }, 250); }
+      st.tele(); setTimeout(() => { if (!alive() || done) return; st.attack(false, () => {}, demonHit(Math.round(F.dmg * (q.short ? 0.5 : 0.8)))); }, 250); }
     fastHud(); await sleep(r.ok ? (q.short ? 220 : 380) : 600); }
   if (!alive() || done) return; await sleep(900); if (!alive() || done) return;
   const myP = me.php / 100, foeP = me.dhp / me.dmax; finish(myP > foeP, myP > foeP ? "Hết câu, bạn còn nhiều máu hơn" : "Hết câu mà quỷ còn nhiều máu hơn"); }
@@ -2150,7 +2165,7 @@ go(ADMIN ? "admin" : "title");
   /* ---- trạng thái ---- */
   let P = null; /* {L, lobby, room, host, opp, seed, qs, i, hp:[me,opp], ...} */
   const myInfo = () => ({ name: PLAYER || "Khách", team: ME });
-  function leave() { if (!P) return; clearInterval(P.hbI); clearTimeout(P.botT); clearTimeout(P.tmo); clearInterval(P.clkI); P.lobby && P.lobby.close(); P.room && P.room.close(); P = null; stopRaf(); }
+  function leave() { if (!P) return; clearInterval(P.chI); clearInterval(P.askI); clearInterval(P.hbI); clearTimeout(P.botT); clearTimeout(P.tmo); clearInterval(P.clkI); P.lobby && P.lobby.close(); P.room && P.room.close(); P = null; stopRaf(); }
 
   /* ---- sảnh ---- */
   function vPvp() { leave(); S.ph = "pvp"; stopRaf(); try { hdr(); M.scene("map"); } catch (e) {}
@@ -2164,7 +2179,7 @@ go(ADMIN ? "admin" : "title");
     P.lobby.track(Object.assign(myInfo(), { L: P.L, st: "idle" }));
     setTimeout(() => { const n = $("pvnet"); if (n && P && P.lobby.kind !== "online") n.textContent = "Chưa kết nối được sảnh trực tuyến, chỉ tìm được người chơi mở trang trên cùng máy. Vẫn có thể đấu với máy."; }, 9000); }
   function drawPeers() { const el = $("pvpl"); if (!el || !P) return; const ps = P.peers.filter((p) => p.name);
-    el.innerHTML = ps.length ? `<small class="muted">Đang ở sảnh</small>` + ps.map((p) => `<div><b>${esc(p.name)}</b><span>${esc(TK[p.team]?.n || "")} · ${p.st === "search" ? "đang tìm cấp " + (p.L + 1) : p.st === "fight" ? "đang đấu" : "đang xem"}</span></div>`).join("") : `<small class="muted">Chưa có ai khác trong sảnh.</small>`;
+    el.innerHTML = ps.length ? `<small class="muted">Đang ở sảnh · chạm vào tên để thách đấu</small>` + ps.map((p) => { const busy = p.st === "fight" || !p.id; return `<button class="pvpr" type="button" data-pvc="${esc(p.id || "")}" ${busy ? "disabled" : ""} style="--c:${TK[p.team]?.c || "#888"}"><b>${esc(p.name)}</b><span>${esc(TK[p.team]?.n || "")} · ${p.st === "search" ? "đang tìm cấp " + (p.L + 1) : p.st === "fight" ? "đang đấu" : "đang ở sảnh"}</span><em>${busy ? "bận" : "Thách đấu ▸"}</em></button>`; }).join("") : `<small class="muted">Chưa có ai khác trong sảnh.</small>`;
     if (P.state === "search") tryPair(); }
   function startSearch() { if (!P) return; P.state = "search"; P.lobby.track(Object.assign(myInfo(), { L: P.L, st: "search" })); P.t0 = Date.now();
     $("pvst").innerHTML = `<p class="srch">Đang tìm đối thủ…</p><p class="muted" id="pvwait">Sau ${BOT_WAIT / 1000} giây chưa có ai, bạn sẽ đấu với máy.</p><button class="go alt" data-pva="cancel" type="button">Huỷ</button>`;
@@ -2172,7 +2187,18 @@ go(ADMIN ? "admin" : "title");
   function tryPair() { if (!P || P.state !== "search") return; const cand = P.peers.filter((p) => p.st === "search" && p.L === P.L && p.id).map((p) => p.id).concat(uid).sort();
     const i = cand.indexOf(uid); if (i % 2 === 0 && cand[i + 1]) { const to = cand[i + 1], room = uid + "-" + to + "-" + Date.now().toString(36), seed = Math.floor(Math.random() * 1e9); P.state = "invite"; P.seedPending = seed; P.lobby.send({ t: "inv", to, room, seed, L: P.L, p: myInfo() });
       P.invT = setTimeout(() => { if (P && P.state === "invite") { P.state = "search"; } }, 6000); } }
+  /* thách đấu thẳng một người trong sảnh */
+  function challenge(to) { if (!P || (P.state !== "lobby" && P.state !== "search")) return; const pe = P.peers.find((p) => p.id === to); if (!pe || pe.st === "fight") return; clearTimeout(P.botT); clearTimeout(P.invT);
+    const room = uid + "-" + to + "-" + Date.now().toString(36), seed = Math.floor(Math.random() * 1e9); P.state = "chal"; P.ch = { to, room, seed, name: pe.name, team: pe.team }; P.lobby.track(Object.assign(myInfo(), { L: P.L, st: "idle" })); P.lobby.send({ t: "ch", to, room, seed, L: P.L, p: myInfo() });
+    let left = 15; const draw = () => { const el = $("pvst"); if (el) el.innerHTML = `<p class="srch">Đang chờ ${esc(pe.name)} nhận lời… ${left}s</p><button class="go alt" data-pva="chx" type="button">Huỷ lời thách</button>`; }; draw(); clearInterval(P.chI); P.chI = setInterval(() => { if (!P || P.state !== "chal") return clearInterval(P && P.chI); if (--left <= 0) { clearInterval(P.chI); P.lobby.send({ t: "chx", to }); P.state = "lobby"; P.ch = null; const el = $("pvst"); if (el) el.innerHTML = `<p class="muted">${esc(pe.name)} chưa trả lời. Bạn chọn người khác hoặc đấu với máy nhé.</p>`; } else draw(); }, 1000); }
+  function askMe(m) { P.ask = m; let left = 14; const el = $("pvst"), nm = esc((m.p && m.p.name) || "Một kiếm sĩ"); const draw = () => { if (el) el.innerHTML = `<div class="pvask"><b>${nm} thách đấu bạn · cấp ${m.L + 1}</b><div class="mcb"><button class="go" data-pva="chy" type="button">Nhận lời ▸ ${left}s</button><button class="go alt" data-pva="chn" type="button">Từ chối</button></div></div>`; }; draw(); try { A.taiko(0); navigator.vibrate && navigator.vibrate(20); } catch (e) {}
+    clearInterval(P.askI); P.askI = setInterval(() => { if (!P || P.ask !== m) return clearInterval(P && P.askI); if (--left <= 0) { clearInterval(P.askI); P.lobby.send({ t: "chn", to: m.from }); P.ask = null; if (el) el.innerHTML = ""; } else draw(); }, 1000); }
+  function accept(m) { clearInterval(P.askI); clearTimeout(P.botT); P.ask = null; P.L = m.L; P.lobby.send({ t: "chy", to: m.from, room: m.room }); startMatch({ room: m.room, seed: m.seed, host: false, opp: Object.assign({ id: m.from }, m.p) }); }
   function onLobby(m) { if (!P) return;
+    if (m.t === "ch" && m.to === uid) { if (P.state === "search") return accept(m); if (P.state === "lobby" && !P.ask) return askMe(m); return P.lobby.send({ t: "chn", to: m.from, busy: 1 }); }
+    if (m.t === "chy" && m.to === uid && P.state === "chal" && P.ch && m.room === P.ch.room) { clearInterval(P.chI); const c = P.ch; return startMatch({ room: c.room, seed: c.seed, host: true, opp: { id: m.from, name: c.name || "Đối thủ", team: c.team || "rival" } }); }
+    if (m.t === "chn" && m.to === uid && P.state === "chal" && P.ch && P.ch.to === m.from) { clearInterval(P.chI); const nm = esc(P.ch.name || "Đối thủ"); P.state = "lobby"; P.ch = null; const el = $("pvst"); if (el) el.innerHTML = `<p class="muted">${nm} ${m.busy ? "đang bận" : "đã từ chối"}. Bạn chọn người khác nhé.</p>`; return; }
+    if (m.t === "chx" && m.to === uid && P.ask && P.ask.from === m.from) { clearInterval(P.askI); P.ask = null; const el = $("pvst"); if (el) el.innerHTML = `<p class="muted">Lời thách đấu đã được rút lại.</p>`; return; }
     if (m.t === "inv" && m.to === uid && P.state === "search" && m.L === P.L) { P.lobby.send({ t: "acc", to: m.from, room: m.room }); startMatch({ room: m.room, seed: m.seed, host: false, opp: Object.assign({ id: m.from }, m.p) }); }
     else if (m.t === "acc" && m.to === uid && P.state === "invite") { clearTimeout(P.invT); const pe = P.peers.find((p) => p.id === m.from) || {}; startMatch({ room: m.room, seed: P.seedPending, host: true, opp: { id: m.from, name: pe.name || "Đối thủ", team: pe.team || "rival" } }); } }
 
@@ -2182,7 +2208,9 @@ go(ADMIN ? "admin" : "title");
     return out.map(({ row, short }) => { const o = [row[1], row[2], row[3], row[4]], ord = sshuf([0, 1, 2, 3], r); return { text: row[0], o: ord.map((j) => o[j]), a: ord.indexOf(0), why: row[5], short }; }); }
   const SV = { get() { try { return JSON.parse(localStorage.getItem("tq-pv-" + (PLAYER || "")) || "null"); } catch (e) { return null; } }, put() { if (!P || P.bot || !P.roomName) return; try { localStorage.setItem("tq-pv-" + (PLAYER || ""), JSON.stringify({ room: P.roomName, i: P.i, ms: P.ms[0], ok: P.ok[0], hp: P.hp, done: P.state === "end" ? 1 : 0, at: Date.now() })); } catch (e) {} }, can(room) { const s = this.get(); return !!(s && s.room === room && !s.done && Date.now() - s.at < 15 * 60000); } };
   const dmgOf = (sp) => Math.round(6 + 6 * Math.max(0, Math.min(1, sp)));
-  function hpUI() { if (!P) return; const a = $("hp0"), b = $("hp1"); if (a) a.style.width = Math.max(0, P.hp[0]) + "%"; if (b) b.style.width = Math.max(0, P.hp[1]) + "%"; }
+  function hpUI() { if (!P) return; const v = P.vhp || P.hp, a = $("hp0"), b = $("hp1"); if (a) a.style.width = Math.max(0, v[0]) + "%"; if (b) b.style.width = Math.max(0, v[1]) + "%"; }
+  /* thanh máu chỉ tụt khi đòn chạm: P.hp là số thật (để đồng bộ mạng), P.vhp là số đang hiển thị */
+  function showHit(side, d, col) { let used = false; const go = () => { if (used || !P) return; used = true; if (!P.vhp) P.vhp = P.hp.slice(); P.vhp[side] = Math.max(P.hp[side], P.vhp[side] - d); try { P.st.say("-" + d, col); } catch (e) {} hpUI(); }; setTimeout(go, 1500); return go; }
   function startMatch(o) { if (!P) return; clearTimeout(P.botT); const L = P.L;
     if (o.bot) { const tk = TEAMS.filter((t) => t.k !== ME), t = tk[Math.floor(Math.random() * tk.length)] || TEAMS[0]; o = { bot: true, host: true, seed: Math.floor(Math.random() * 1e9), opp: { id: "bot", name: "Kiếm sĩ máy", team: t.k } }; }
     if (o.host && o.seed == null) o.seed = Math.floor(Math.random() * 1e9);
@@ -2195,7 +2223,7 @@ go(ADMIN ? "admin" : "title");
     app.innerHTML = `<div class="bs bsx t-co"><div class="bst"><canvas id="bcv"></canvas><div class="pvhp"><span class="nm" style="color:${T.c}">${esc(PLAYER || "Bạn")}<small>${T.kj} ${esc(T.n)}</small></span><div class="hpb"><i id="hp0" style="width:100%;background:${T.c}"></i></div><span class="clk" id="pclk">3</span><div class="hpb r"><i id="hp1" style="width:100%;background:${R.c}"></i></div><span class="nm" style="color:${R.c};text-align:right">${esc(o.opp.name)}<small>${R.kj} ${esc(R.n)}</small></span></div></div><div class="bq" id="bq"><p class="srch" style="text-align:center;margin:8px 0">Đối thủ: ${esc(o.opp.name)}</p></div></div>`;
     try { M.play("b:" + ME + ":pvp"); A.taiko(0); A.taiko(0.4); } catch (e) {}
     (function f() { const cv = $("bcv"); if (!cv || !P || S.ph !== "pvp") return; P.st.draw(cv); const c = P.cur; if (c && c.open) { const rem = c.dl - performance.now(), tm = $("btm"); if (tm) { tm.style.width = Math.max(0, (rem / ((c.qt || QT) * 1000)) * 100) + "%"; tm.classList.toggle("hot", rem < (c.qt || QT) * 300); } if (rem <= 0) myAnswer(-1); } if (P.t0 && P.state === "fight") { const el = $("pclk"); if (el) el.textContent = ((performance.now() - P.t0) / 1000).toFixed(1); } RAF = requestAnimationFrame(f); })();
-    hpUI(); let n = P.resumed ? 1 : 3; const ck = () => { if (!P) return; const el = $("pclk"); if (el) el.textContent = n > 0 ? n : "ĐẤU!"; P.st.say(n > 0 ? String(n) : "ĐẤU!", "#ffd86a", { big: 1 }); try { A.tone(n > 0 ? 440 : 880, 0.2, "square", 0.05); } catch (e) {} if (n-- > 0) setTimeout(ck, 800); else setTimeout(() => { if (!P) return; P.t0 = performance.now(); nextQ(); if (P.bot) botLoop(); }, 500); };
+    P.vhp = P.hp.slice(); hpUI(); let n = P.resumed ? 1 : 3; const ck = () => { if (!P) return; const el = $("pclk"); if (el) el.textContent = n > 0 ? n : "ĐẤU!"; P.st.say(n > 0 ? String(n) : "ĐẤU!", "#ffd86a", { big: 1 }); try { A.tone(n > 0 ? 440 : 880, 0.2, "square", 0.05); } catch (e) {} if (n-- > 0) setTimeout(ck, 800); else setTimeout(() => { if (!P) return; P.t0 = performance.now(); nextQ(); if (P.bot) botLoop(); }, 500); };
     setTimeout(ck, 500);
     P.clkI = setInterval(() => { if (!P || P.bot || P.state !== "fight") return; const q = Date.now() - P.last, el = $("pvnote"); if (q > 45000) { P.st.say("ĐỐI THỦ RỜI TRẬN", "#d9d2c8"); finish(1, true); } else if (q > 8000) { if (!el) { const d = document.createElement("div"); d.id = "pvnote"; d.className = "pvnote"; document.querySelector(".bst")?.appendChild(d); } const e2 = $("pvnote"); if (e2) e2.textContent = `Đối thủ mất kết nối · chờ ${Math.max(0, Math.ceil((45000 - q) / 1000))} giây`; } else if (el) el.remove(); }, 1000); }
   function nextQ() { if (!P || P.state !== "fight") return; const i = P.i + 1; if (i >= QN) { P.fin[0] = true; P.room && P.room.send({ t: "fin", ms: P.ms[0] }); $("bq").innerHTML = `<p class="srch" style="text-align:center;margin:10px 0">Hết câu · chờ đối thủ…</p>`; return check(); }
@@ -2205,33 +2233,35 @@ go(ADMIN ? "admin" : "title");
     document.querySelectorAll("#bq .op").forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add("ok"); else if (j === k) b.classList.add("no"); });
     P.ms[0] += ms; P.lastWhy = `<b class="${ok ? "g" : "r"}">${ok ? "Đúng" : k < 0 ? "Hết giờ" : "Sai"}</b> ${esc(q.why || "")}`;
     if (ok) { P.streak = (P.streak || 0) + 1; let d = Math.round(dmgOf(sp) * (q.short ? 0.6 : 1.5)); const top = Math.min(9, P.L), chainN = P.streak % 3 === 0 ? Math.min(top + 1, 1 + P.streak / 3) : 0; if (chainN) d = Math.min(24, Math.round(d * (1 + 0.3 * chainN))); P.ok[0]++; P.hp[1] = Math.max(0, P.hp[1] - d); P.room && P.room.send({ t: "hit", i: c.i, d, n: PLAYER, hp: [P.hp[0], P.hp[1]] }); const maxF = Math.min(9, P.L);
-      if (chainN) { const list = Array.from({ length: top + 1 }, (_, x) => x).slice(-chainN); P.st.say(chainN > 1 ? "CHUỖI " + chainN + " THỨC" : "LIÊN THỨC", TK[ME].c, { big: 1 }); P.st.combo(list, () => P && P.st.rivalHurt(), () => {}); setTimeout(() => { if (P) P.st.cin = false; }, 900 * list.length + 600); } else if (sp > 0.5) P.st.playForm(Math.floor(Math.random() * (maxF + 1)), false, () => P && P.st.rivalHurt(), () => {}); else { P.st.quick(() => {}); setTimeout(() => P && P.st.rivalHurt(), 250); }
-      P.st.say("-" + d, "#ffd86a"); try { A.slash(); A.ok(); } catch (e) {} hpUI(); }
+      if (chainN) { const list = Array.from({ length: top + 1 }, (_, x) => x).slice(-chainN); P.st.say(chainN > 1 ? "CHUỖI " + chainN + " THỨC" : "LIÊN THỨC", TK[ME].c, { big: 1 }); const land = showHit(1, d, "#ffd86a"); P.st.combo(list, () => { if (P) { P.st.rivalHurt(); land(); } }, () => {}); setTimeout(() => { if (P) P.st.cin = false; }, 900 * list.length + 600); } else if (sp > 0.5) { const land = showHit(1, d, "#ffd86a"); P.st.playForm(Math.floor(Math.random() * (maxF + 1)), false, () => { if (P) { P.st.rivalHurt(); land(); } }, () => {}); } else { const land = showHit(1, d, "#ffd86a"); P.st.quick(() => {}); setTimeout(() => { if (P) { P.st.rivalHurt(); land(); } }, 250); }
+      try { A.ok(); } catch (e) {} }
     else { P.streak = 0; P.room && P.room.send({ t: "miss", i: c.i, n: PLAYER }); try { A.bad(); } catch (e) {} }
-    SV.put(); setTimeout(() => { if (!check()) nextQ(); }, ok ? 280 : 500); }
-  function takeHit(d) { if (!P || P.state !== "fight") return; P.ok[1]++; P.hp[0] = Math.max(0, P.hp[0] - d); const maxF = Math.min(9, P.L); P.st.rivalForm(Math.floor(Math.random() * (maxF + 1)), () => P && P.st.meHurt(), () => {}); P.st.say("-" + d, "#ff6a70"); try { A.slash(); } catch (e) {} hpUI(); check(); }
+    SV.put(); setTimeout(() => { if (!check()) nextQ(); }, ok ? (P.hp[1] <= 0 ? 1100 : 280) : 500); }
+  function takeHit(d) { if (!P || P.state !== "fight") return; P.ok[1]++; P.hp[0] = Math.max(0, P.hp[0] - d); const maxF = Math.min(9, P.L); const land = showHit(0, d, "#ff6a70"); P.st.rivalForm(Math.floor(Math.random() * (maxF + 1)), () => { if (P) { P.st.meHurt(); land(); } }, () => {}); if (P.hp[0] <= 0) setTimeout(() => P && check(), 1100); else check(); }
   function onRoom(m) { if (!P || P.state !== "fight") return; P.last = Date.now();
     if (m.t === "hit") { if (P.seen[m.i]) return; P.seen[m.i] = 1; takeHit(Math.max(0, Math.min(24, Number(m.d) || 0))); }
     else if (m.t === "miss") { P.seen[m.i] = 1; }
     else if (m.t === "end") { finish(m.w > 0 ? -1 : m.w < 0 ? 1 : 0, false, true); }
-    else if (m.t === "st") { const h = m.hp || []; const mine = Number(h[1]), theirs = Number(h[0]); if (isFinite(mine) && mine < P.hp[0]) { P.hp[0] = Math.max(0, mine); try { P.st.meHurt(); } catch (e) {} hpUI(); } if (isFinite(theirs) && theirs < P.hp[1]) { P.hp[1] = Math.max(0, theirs); hpUI(); } if (m.fin && !P.fin[1]) { P.fin[1] = true; P.ms[1] = Number(m.ms) || 0; } check(); }
+    else if (m.t === "st") { const h = m.hp || []; const mine = Number(h[1]), theirs = Number(h[0]); if (isFinite(mine) && mine < P.hp[0]) { P.hp[0] = Math.max(0, mine); if (P.vhp) P.vhp[0] = P.hp[0]; try { P.st.meHurt(); } catch (e) {} hpUI(); } if (isFinite(theirs) && theirs < P.hp[1]) { P.hp[1] = Math.max(0, theirs); if (P.vhp) P.vhp[1] = P.hp[1]; hpUI(); } if (m.fin && !P.fin[1]) { P.fin[1] = true; P.ms[1] = Number(m.ms) || 0; } check(); }
     else if (m.t === "fin") { P.fin[1] = true; P.ms[1] = Number(m.ms) || 0; check(); } }
   function botLoop() { let j = 0; const step = () => { if (!P || P.state !== "fight" || !P.bot) return; if (j >= QN) { P.fin[1] = true; check(); return; } const qt = window.qTime && P.qs[j] ? qTime(P.qs[j], 2.5) : QT, t = (0.3 + Math.random() * 0.6) * qt * 1000, acc = 0.62 + Math.min(0.25, P.L * 0.025);
       P.botT = setTimeout(() => { if (!P || P.state !== "fight") return; P.ms[1] += t; if (Math.random() < acc) takeHit(Math.round(dmgOf(1 - t / (qt * 1000)) * (P.qs[j] && P.qs[j].short ? 0.6 : 1.5))); j++; step(); }, t); }; step(); }
   function check() { if (!P || P.state !== "fight") return true; const [a, b] = P.hp;
     if (a <= 0 || b <= 0) { finish(a <= 0 && b <= 0 ? 0 : a <= 0 ? -1 : 1); return true; }
     if (P.fin[0] && P.fin[1]) { finish(a > b ? 1 : a < b ? -1 : P.ms[0] < P.ms[1] ? 1 : P.ms[0] > P.ms[1] ? -1 : 0); return true; } return false; }
-  function finish(w, forfeit, quiet) { if (!P || P.state === "end") return; P.state = "end"; if (P.tour && w === 0) w = (P.seed % 2 === 0) === (String(PLAYER) < String(P.opp.name)) ? 1 : -1; if (P.room && !quiet) { const rm = P.room, em = { t: "end", n: PLAYER, w }; rm.send(em); [1000, 2500].forEach((d) => setTimeout(() => { try { rm.send(em); } catch (e) {} }, d)); } SV.put(); clearInterval(P.hbI); if (P.tour) { try { P.tour.onEnd(w); } catch (e) {} } if (P.cur) P.cur.open = false; clearTimeout(P.botT); clearInterval(P.clkI); const st = P.st, sec = P.t0 ? ((performance.now() - P.t0) / 1000).toFixed(1) : "0";
+  function finish(w, forfeit, quiet) { if (!P || P.state === "end") return; P.state = "end"; P.vhp = P.hp.slice(); hpUI(); if (P.tour && w === 0) w = (P.seed % 2 === 0) === (String(PLAYER) < String(P.opp.name)) ? 1 : -1; if (P.room && !quiet) { const rm = P.room, em = { t: "end", n: PLAYER, w }; rm.send(em); [1000, 2500].forEach((d) => setTimeout(() => { try { rm.send(em); } catch (e) {} }, d)); } SV.put(); clearInterval(P.hbI); if (P.tour) { try { P.tour.onEnd(w); } catch (e) {} } if (P.cur) P.cur.open = false; clearTimeout(P.botT); clearInterval(P.clkI); const st = P.st, sec = P.t0 ? ((performance.now() - P.t0) / 1000).toFixed(1) : "0";
     if (w > 0) { st.down("foe"); st.say("K.O.", "#ffd86a", { big: 1 }); setTimeout(() => P && P.st.win("me"), 900); try { A.boom(); } catch (e) {} } else if (w < 0) { st.down("me"); st.say("K.O.", "#ff5a60", { big: 1 }); setTimeout(() => P && P.st.win("foe"), 900); } else st.say("HOÀ", "#d9d2c8", { big: 1 });
     setTimeout(() => { if (!P) return; $("bq").innerHTML = `<div class="bend ${w > 0 ? "w" : "l"}" style="text-align:center"><p class="pvres ${w > 0 ? "w" : "l"}">${w > 0 ? "CHIẾN THẮNG" : w < 0 ? "THẤT BẠI" : "HOÀ"}</p><p>${forfeit ? "Đối thủ đã rời trận. " : ""}Bạn chém trúng ${P.ok[0]} nhát · đối thủ ${P.ok[1]} nhát · máu còn ${P.hp[0]} – ${P.hp[1]} · trận đấu ${sec} giây</p><div class="mcb">${P.tour ? `<button class="go" data-a="tour" type="button">Về bảng đấu ▸</button>` : `<button class="go" data-pva="again" type="button">Đấu trận khác ▸</button><button class="go alt" data-a="map" type="button">Về bản đồ</button>`}</div></div>`; }, 1800); }
   function match(o) { leave(); S.ph = "pvp"; stopRaf(); try { hdr(); } catch (e) {} P = { L: o.L, state: "lobby", peers: [], lobby: { track() {}, close() {}, send() {} }, tour: o }; startMatch({ room: o.room, seed: o.seed, host: true, opp: o.opp }); }
 
   /* ---- gắn vào game ---- */
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-pv],[data-pva],[data-pvb],[data-a=pvp]"); if (!b) return; try { A.c(); } catch (er) {}
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-pv],[data-pva],[data-pvb],[data-pvc],[data-a=pvp]"); if (!b) return; try { A.c(); } catch (er) {}
+    if (b.dataset.pvc != null) { if (!b.disabled && b.dataset.pvc) challenge(b.dataset.pvc); return; }
     if (b.dataset.a === "pvp") return vPvp();
     if (b.dataset.pv != null) { if (!P || P.state !== "lobby") return; P.L = Number(b.dataset.pv); document.querySelectorAll("[data-pv]").forEach((x) => x.classList.toggle("on", x === b)); P.lobby.track(Object.assign(myInfo(), { L: P.L, st: "idle" })); return; }
     if (b.dataset.pvb != null) return myAnswer(Number(b.dataset.pvb));
-    const a = b.dataset.pva; if (a === "find") startSearch(); else if (a === "bot") startMatch({ bot: true }); else if (a === "cancel") { if (P) { P.state = "lobby"; clearTimeout(P.botT); P.lobby.track(Object.assign(myInfo(), { L: P.L, st: "idle" })); $("pvst").innerHTML = ""; } } else if (a === "again") vPvp(); });
+    const a = b.dataset.pva; if (a === "chy") { if (P && P.ask) accept(P.ask); return; } if (a === "chn") { if (P && P.ask) { clearInterval(P.askI); P.lobby.send({ t: "chn", to: P.ask.from }); P.ask = null; $("pvst").innerHTML = ""; } return; } if (a === "chx") { if (P && P.state === "chal" && P.ch) { clearInterval(P.chI); P.lobby.send({ t: "chx", to: P.ch.to }); P.state = "lobby"; P.ch = null; $("pvst").innerHTML = ""; } return; }
+    if (a === "find") startSearch(); else if (a === "bot") startMatch({ bot: true }); else if (a === "cancel") { if (P) { P.state = "lobby"; clearTimeout(P.botT); P.lobby.track(Object.assign(myInfo(), { L: P.L, st: "idle" })); $("pvst").innerHTML = ""; } } else if (a === "again") vPvp(); });
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b && b.dataset.a !== "pvp" && P && S.ph !== "pvp") leave(); }, true);
   document.addEventListener("keydown", (e) => { if (!P || S.ph !== "pvp" || !P.cur || !P.cur.open) return; const k = "1234".indexOf(e.key); if (k >= 0) { e.preventDefault(); myAnswer(k); } });
   const _go = go; go = function (ph) { if (P && ph !== "pvp") leave(); return _go(ph); };
@@ -4908,6 +4938,14 @@ window.qrcode = qrcode; })();
   /* thêm nút "Cài như ứng dụng" vào menu */
   try { const hm = document.getElementById("hm"), alone = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone; if (hm && !alone) { const b = document.createElement("button"); b.id = "hinst"; b.type = "button"; b.className = "ib"; b.textContent = "Cài như ứng dụng"; hm.appendChild(b);
       b.addEventListener("click", () => { try { parent !== window && parent.postMessage({ tq: "install" }, "*"); } catch (e) {} const ios = /iP(hone|ad|od)/.test(navigator.userAgent); const d = document.createElement("div"); d.className = "trot"; d.innerHTML = `<b>Đưa Trảm Quỷ ra màn hình chính</b><span>${ios ? "Mở trang này bằng Safari, bấm nút Chia sẻ (ô vuông có mũi tên lên) rồi chọn “Thêm vào MH chính”." : "Nếu máy hiện hộp “Cài đặt ứng dụng” thì bấm Cài đặt. Nếu không, mở menu ⋮ của Chrome rồi chọn “Thêm vào màn hình chính”."} Lần sau mở từ biểu tượng 斬 là game chạy toàn màn hình${ios ? "" : ", tự nằm ngang"}.</span><button type="button">Đã hiểu</button>`; d.querySelector("button").onclick = () => d.remove(); document.body.appendChild(d); }); } } catch (e) {}
+  /* trong khung xoay ngang: tự xử lý vuốt để cuộn đúng hướng trên mọi máy (iPhone cuộn sai trục khi trang bị xoay) */
+  if (/[?&]tqf=1/.test(location.search)) { document.documentElement.classList.add("tqf"); let s = null, raf = 0;
+    const can = (el, ax) => { if (!el || el === document.documentElement || el === document.body) return false; const cs = getComputedStyle(el), o = ax === "x" ? cs.overflowX : cs.overflowY; return (o === "auto" || o === "scroll") && (ax === "x" ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight) > 2; };
+    const find = (t, ax) => { for (let el = t; el && el !== document.body; el = el.parentElement) if (can(el, ax)) return el; return document.scrollingElement || document.documentElement; };
+    document.addEventListener("touchstart", (e) => { cancelAnimationFrame(raf); const t = e.touches[0]; s = e.touches.length === 1 && !e.target.closest("input,textarea,canvas.tcutc") ? { x: t.clientX, y: t.clientY, lx: t.clientX, ly: t.clientY, tg: e.target, el: null, ax: "", vx: 0, vy: 0, tm: performance.now() } : null; }, { passive: true });
+    document.addEventListener("touchmove", (e) => { if (!s) return; const t = e.touches[0], dx = t.clientX - s.lx, dy = t.clientY - s.ly; if (!s.ax) { const ax = Math.abs(t.clientX - s.x), ay = Math.abs(t.clientY - s.y); if (Math.max(ax, ay) < 8) return; s.ax = ax > ay ? "x" : "y"; s.el = find(s.tg, s.ax); if (s.ax === "y" && !can(s.el, "y") && s.el !== document.scrollingElement) s.el = document.scrollingElement; }
+      const now = performance.now(), dtm = Math.max(1, now - s.tm); s.tm = now; if (s.pos == null) s.pos = s.ax === "x" ? s.el.scrollLeft : s.el.scrollTop; if (s.ax === "x") { s.pos -= dx; s.el.scrollLeft = s.pos; s.vx = dx / dtm; } else { s.pos -= dy; s.el.scrollTop = s.pos; s.vy = dy / dtm; } s.lx = t.clientX; s.ly = t.clientY; if (e.cancelable) e.preventDefault(); }, { passive: false });
+    document.addEventListener("touchend", () => { if (!s || !s.ax) { s = null; return; } const q = s; s = null; let v = q.ax === "x" ? q.vx : q.vy, last = performance.now(); if (Math.abs(v) < 0.15) return; (function glide(now) { const d = now - last; last = now; v *= Math.pow(0.995, d); if (q.ax === "x") q.el.scrollLeft -= v * d; else q.el.scrollTop -= v * d; if (Math.abs(v) > 0.03) raf = requestAnimationFrame(glide); })(last); }, { passive: true }); }
   /* giữ màn hình sáng khi đang mở game */
   let wl = null; const keep = () => { try { if (!wl && navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").then((l) => { wl = l; l.addEventListener("release", () => { wl = null; }); }).catch(() => {}); } catch (e) {} };
   document.addEventListener("click", keep, true); document.addEventListener("visibilitychange", () => { if (!document.hidden) keep(); });
